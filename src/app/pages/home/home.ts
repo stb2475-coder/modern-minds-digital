@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SupportPopup } from '../../components/support-popup/support-popup';
 import { ProjectCta } from '../../sections/project-cta/project-cta';
 import { Industries } from '../../sections/industries/industries';
 import { OurProcess } from '../../sections/our-process/our-process';
@@ -8,7 +9,7 @@ import { AgencyOfferings } from '../../sections/agency-offerings/agency-offering
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AgencyOfferings, WhyChooseUs, Industries, OurProcess, ProjectCta],
+  imports: [AgencyOfferings, WhyChooseUs, Industries, OurProcess, ProjectCta, SupportPopup],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -1,0 +1,96 @@
+@if (isVisible()) {
+  <div class="support-overlay" (click)="closePopup()">
+    <section
+      class="support-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="support-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="close-btn"
+        aria-label="Close support form"
+        (click)="closePopup()"
+      >
+        &times;
+      </button>
+
+      @if (!isSubmitted) {
+        <div class="support-heading">
+          <span class="eyebrow">WE'RE HERE TO HELP</span>
+
+          <h2 id="support-title">Need a little <span>support?</span></h2>
+
+          <p>Have a question or need assistance? Send us a message and we'll be happy to help.</p>
+        </div>
+
+        <form [formGroup]="supportForm" (ngSubmit)="submitSupportRequest()" novalidate>
+          <div class="form-group">
+            <label for="support-name">Your Name</label>
+
+            <input
+              id="support-name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter your name"
+            />
+
+            @if (supportForm.controls.name.touched && supportForm.controls.name.invalid) {
+              <small>Please enter at least 2 characters.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="support-email">Email Address</label>
+
+            <input
+              id="support-email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+            />
+
+            @if (supportForm.controls.email.touched && supportForm.controls.email.invalid) {
+              <small>Please enter a valid email address.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="support-message">How Can We Help?</label>
+
+            <textarea
+              id="support-message"
+              rows="4"
+              formControlName="message"
+              placeholder="Describe how we can help you..."
+            ></textarea>
+
+            @if (supportForm.controls.message.touched && supportForm.controls.message.invalid) {
+              <small>Please enter at least 10 characters.</small>
+            }
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Submit Support Request
+            <span>&rarr;</span>
+          </button>
+        </form>
+
+        <p class="privacy-note">Your information will only be used to respond to your request.</p>
+      } @else {
+        <div class="success-content">
+          <div class="success-icon">&#10003;</div>
+
+          <span class="eyebrow">REQUEST RECEIVED</span>
+
+          <h2>Thank You!</h2>
+
+          <p>Your support request has been submitted successfully.</p>
+
+          <button type="button" class="submit-btn" (click)="closePopup()">Close</button>
+        </div>
+      }
+    </section>
+  </div>
+}
