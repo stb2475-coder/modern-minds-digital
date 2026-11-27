@@ -1,0 +1,101 @@
+<!-- FLOATING CHAT BUTTON -->
+<button
+  class="chat-launcher"
+  type="button"
+  aria-label="Open chat assistant"
+  [attr.aria-expanded]="isOpen()"
+  (click)="toggleChat()"
+>
+  @if (!isOpen()) {
+    <span class="launcher-icon">✦</span>
+    <span class="launcher-label">Chat with us</span>
+  } @else {
+    <span class="launcher-close">&times;</span>
+  }
+</button>
+
+<!-- CHAT WINDOW -->
+@if (isOpen()) {
+  <section class="chat-window" aria-label="Customer support chatbot">
+    <!-- HEADER -->
+    <header class="chat-header">
+      <div class="chat-brand">
+        <div class="chat-logo">M</div>
+
+        <div class="chat-brand-info">
+          <h3>Modern Minds Digital</h3>
+
+          <span>
+            <span class="online-dot"></span>
+            Virtual Assistant
+          </span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          aria-label="Reset conversation"
+          title="Reset conversation"
+          (click)="resetChat()"
+        >
+          ↻
+        </button>
+
+        <button type="button" aria-label="Close chat" (click)="closeChat()">&times;</button>
+      </div>
+    </header>
+
+    <!-- MESSAGES -->
+    <div class="chat-body">
+      <div class="chat-date">HOW CAN WE HELP YOU?</div>
+
+      @for (message of messages(); track message.id) {
+        <div class="message-row" [class.user-row]="message.sender === 'user'">
+          @if (message.sender === 'bot') {
+            <div class="message-avatar">M</div>
+          }
+
+          <div class="message-bubble" [class.user-bubble]="message.sender === 'user'">
+            {{ message.text }}
+          </div>
+        </div>
+      }
+
+      @if (messages().length === 1) {
+        <div class="quick-questions">
+          <p>QUICK QUESTIONS</p>
+
+          @for (question of quickQuestions; track question) {
+            <button type="button" (click)="selectQuestion(question)">
+              {{ question }}
+              <span>↗</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (messages().length > 1) {
+        <button type="button" class="contact-link" (click)="closeChat()">
+          Continue browsing our website
+        </button>
+      }
+    </div>
+
+    <!-- INPUT -->
+    <form class="chat-input-area" (ngSubmit)="sendMessage()">
+      <input
+        type="text"
+        name="chatMessage"
+        [(ngModel)]="userInput"
+        placeholder="Type your message..."
+        autocomplete="off"
+        aria-label="Type your message"
+      />
+
+      <button type="submit" aria-label="Send message" [disabled]="!userInput.trim()">↗</button>
+    </form>
+
+    <div class="chat-footer">POWERED BY MODERN MINDS DIGITAL</div>
+  </section>
+}
