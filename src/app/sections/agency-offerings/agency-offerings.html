@@ -1,0 +1,62 @@
+<section class="offerings-section" id="services">
+  <div class="offerings-container">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT WE BRING TO YOUR BUSINESS</span>
+
+      <h2>
+        Everything You Need
+        <span>To Grow Digitally.</span>
+      </h2>
+
+      <p>
+        From building your digital presence to attracting the right audience, we bring creative
+        thinking and strategic execution together.
+      </p>
+    </div>
+
+    <div class="offerings-grid">
+      @for (offering of offerings; track offering.number) {
+        <article class="offering-card">
+          <div class="card-top">
+            <span class="offering-number">
+              {{ offering.number }}
+            </span>
+
+            <span class="offering-icon">
+              {{ offering.icon }}
+            </span>
+          </div>
+
+          <h3>{{ offering.title }}</h3>
+
+          <p class="offering-description">
+            {{ offering.description }}
+          </p>
+
+          <ul>
+            @for (feature of offering.features; track feature) {
+              <li>
+                <span class="check-icon">✓</span>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+
+          <a [href]="offering.link" class="offering-link">
+            Explore Offering
+            <span>↗</span>
+          </a>
+        </article>
+      }
+    </div>
+
+    <div class="offerings-bottom">
+      <p>Ready to build something exceptional?</p>
+
+      <a href="#contact" class="offering-cta">
+        Discuss Your Project
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <!-- Brand information -->
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">
+          <span class="logo-symbol">M</span>
+
+          <span class="logo-text">
+            <strong>MODERN MINDS</strong>
+            <small>DIGITAL AGENCY</small>
+          </span>
+        </a>
+
+        <p>
+          Think Modern. Grow Digital. We bring together strategy, creativity and digital expertise
+          to help ambitious businesses build a stronger online presence.
+        </p>
+
+        <div class="footer-socials">
+          <a href="#contact" aria-label="LinkedIn">in</a>
+          <a href="#contact" aria-label="Instagram">ig</a>
+          <a href="#contact" aria-label="Facebook">f</a>
+        </div>
+      </div>
+
+      <!-- Quick navigation -->
+      <div class="footer-column">
+        <h3>Explore</h3>
+
+        <ul>
+          @for (item of quickLinks; track item.name) {
+            <li>
+              <a [href]="item.link">{{ item.name }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Agency offerings -->
+      <div class="footer-column">
+        <h3>Our Expertise</h3>
+
+        <ul>
+          @for (offering of offerings; track offering) {
+            <li>
+              <a href="#services">{{ offering }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Contact information -->
+      <div class="footer-column footer-contact">
+        <h3>Let's Connect</h3>
+
+        <p>Have a project in mind? Let's start a conversation.</p>
+
+        <a href="#contact" class="footer-contact-link"> Start Your Project ↗ </a>
+
+        <span class="footer-location"> Working With Businesses Worldwide </span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }} Modern Minds Digital. All Rights Reserved.</p>
+
+      <div class="footer-legal">
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+
+      <span class="footer-tagline"> THINK MODERN. GROW DIGITAL. </span>
+    </div>
+  </div>
+</footer>

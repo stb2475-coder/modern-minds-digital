@@ -1,0 +1,54 @@
+<section class="industries-section" id="industries">
+  <div class="industries-container">
+    <div class="industries-heading">
+      <div>
+        <span class="eyebrow">WHO WE WORK WITH</span>
+
+        <h2>
+          Digital Growth For
+          <span>Every Ambitious Business.</span>
+        </h2>
+      </div>
+
+      <p>
+        Every business has different goals. We bring together the right digital strategies to
+        support businesses at different stages of their journey.
+      </p>
+    </div>
+
+    <div class="industries-grid">
+      @for (industry of industries; track industry.number) {
+        <article class="industry-card">
+          <div class="industry-top">
+            <span class="industry-number">
+              {{ industry.number }}
+            </span>
+
+            <span class="industry-icon">
+              {{ industry.icon }}
+            </span>
+          </div>
+
+          <h3>{{ industry.title }}</h3>
+
+          <p class="industry-description">
+            {{ industry.description }}
+          </p>
+
+          <div class="industry-divider"></div>
+
+          <span class="industry-services">
+            {{ industry.services }}
+          </span>
+
+          <span class="industry-arrow">↗</span>
+        </article>
+      }
+    </div>
+
+    <div class="industries-footer">
+      <span>YOUR INDUSTRY. YOUR GOALS. OUR DIGITAL EXPERTISE.</span>
+      <a href="#contact">Let's Discuss Your Business ↗</a>
+    </div>
+  </div>
+</section>

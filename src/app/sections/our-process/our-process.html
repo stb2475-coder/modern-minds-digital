@@ -1,0 +1,54 @@
+<section class="process-section" id="our-process">
+  <div class="process-container">
+    <div class="process-heading">
+      <span class="eyebrow">HOW WE WORK</span>
+
+      <h2>
+        A Clear Process.
+        <span>A Smarter Way Forward.</span>
+      </h2>
+
+      <p>
+        Great digital results start with a clear understanding of your business. Our approach keeps
+        every stage focused, collaborative and purposeful.
+      </p>
+    </div>
+
+    <div class="process-timeline">
+      <div class="timeline-line"></div>
+
+      @for (step of steps; track step.number) {
+        <article class="process-step">
+          <div class="step-number">
+            {{ step.number }}
+          </div>
+
+          <div class="step-content">
+            <span class="step-icon">
+              {{ step.icon }}
+            </span>
+
+            <h3>{{ step.title }}</h3>
+
+            <h4>{{ step.subtitle }}</h4>
+
+            <p>{{ step.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="process-footer">
+      <div>
+        <span class="footer-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+        <h3>Let's turn your vision into a digital strategy.</h3>
+      </div>
+
+      <a href="#contact" class="process-button">
+        Start A Conversation
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>

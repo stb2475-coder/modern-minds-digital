@@ -1,0 +1,218 @@
+<section class="contact-page">
+  <!-- HERO -->
+  <div class="contact-hero">
+    <div class="hero-content">
+      <span class="eyebrow">LET'S CREATE SOMETHING GREAT</span>
+
+      <h1>
+        Let's Talk About
+        <span>Your Next Big Move.</span>
+      </h1>
+
+      <p>
+        Have a project in mind or looking to grow your business? Tell us what you are planning.
+        Let's explore how we can make it happen.
+      </p>
+
+      <div class="hero-decoration">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT CONTENT -->
+  <div class="contact-container">
+    <!-- LEFT INFORMATION -->
+    <aside class="contact-information">
+      <span class="section-label">GET IN TOUCH</span>
+
+      <h2>Every great partnership starts with a conversation.</h2>
+
+      <p class="information-description">
+        Share your goals, challenges and ideas with us. We'll explore the right digital solutions
+        for your business.
+      </p>
+
+      <div class="information-divider"></div>
+
+      <div class="information-item">
+        <span class="information-number">01</span>
+
+        <div>
+          <h3>Tell us your vision</h3>
+          <p>Share your project and business objectives.</p>
+        </div>
+      </div>
+
+      <div class="information-item">
+        <span class="information-number">02</span>
+
+        <div>
+          <h3>Explore possibilities</h3>
+          <p>We'll understand your requirements and opportunities.</p>
+        </div>
+      </div>
+
+      <div class="information-item">
+        <span class="information-number">03</span>
+
+        <div>
+          <h3>Plan your next step</h3>
+          <p>We'll discuss a suitable approach for your goals.</p>
+        </div>
+      </div>
+
+      <div class="global-note">
+        <span class="global-icon">✦</span>
+
+        <div>
+          <strong>Working Worldwide</strong>
+          <p>Supporting ambitious businesses across the globe.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form-wrapper">
+      <div class="form-heading">
+        <span class="section-label">START A CONVERSATION</span>
+
+        <h2>Tell us about your project.</h2>
+
+        <p>Fill in the details below and help us understand what you are looking to achieve.</p>
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+        <!-- NAME AND EMAIL -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name <span>*</span></label>
+
+            <input id="name" type="text" formControlName="name" placeholder="Your full name" />
+
+            @if (f['name'].touched && f['name'].invalid) {
+              <small class="error-message"> Please enter at least 2 characters. </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Business Email <span>*</span></label>
+
+            <input id="email" type="email" formControlName="email" placeholder="you@company.com" />
+
+            @if (f['email'].touched && f['email'].invalid) {
+              <small class="error-message"> Please enter a valid email address. </small>
+            }
+          </div>
+        </div>
+
+        <!-- PHONE AND COMPANY -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number <span>*</span></label>
+
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Include country code"
+            />
+
+            @if (f['phone'].touched && f['phone'].invalid) {
+              <small class="error-message"> Please enter a valid phone number. </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company / Business</label>
+
+            <input
+              id="company"
+              type="text"
+              formControlName="company"
+              placeholder="Your company name"
+            />
+          </div>
+        </div>
+
+        <!-- SERVICE AND BUDGET -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Required Service <span>*</span></label>
+
+            <select id="service" formControlName="service">
+              <option value="" disabled>Select a service</option>
+
+              @for (service of services; track service) {
+                <option [value]="service">
+                  {{ service }}
+                </option>
+              }
+            </select>
+
+            @if (f['service'].touched && f['service'].invalid) {
+              <small class="error-message"> Please select a service. </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Estimated Budget <span>*</span></label>
+
+            <select id="budget" formControlName="budget">
+              <option value="" disabled>Select your budget</option>
+
+              @for (budget of budgets; track budget) {
+                <option [value]="budget">
+                  {{ budget }}
+                </option>
+              }
+            </select>
+
+            @if (f['budget'].touched && f['budget'].invalid) {
+              <small class="error-message"> Please select your estimated budget. </small>
+            }
+          </div>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="form-group message-group">
+          <label for="message">Project Details <span>*</span></label>
+
+          <textarea
+            id="message"
+            rows="5"
+            formControlName="message"
+            placeholder="Tell us about your project, goals and expectations..."
+          >
+          </textarea>
+
+          @if (f['message'].touched && f['message'].invalid) {
+            <small class="error-message"> Please enter at least 20 characters. </small>
+          }
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="submit-button">
+          Send Your Enquiry
+
+          <span>↗</span>
+        </button>
+
+        <p class="form-note">Fields marked with * are required.</p>
+
+        @if (submitted && contactForm.valid) {
+          <div class="demo-message" role="status">
+            <strong>Form validation successful!</strong>
+
+            <p>
+              This is a frontend demonstration. Your enquiry has not been sent or saved yet. Backend
+              integration is required to receive it.
+            </p>
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<section class="why-section" id="why-us">
+  <div class="why-container">
+    <div class="why-intro">
+      <div class="why-content">
+        <span class="eyebrow">THE MODERN MINDS DIFFERENCE</span>
+
+        <h2>
+          More Than An Agency.
+          <span>Your Digital Growth Partner.</span>
+        </h2>
+
+        <p>
+          Growing a business online requires more than individual marketing activities. It takes a
+          clear strategy, creative execution and a consistent approach.
+        </p>
+
+        <a href="#contact" class="why-button">
+          Let's Work Together
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="why-visual">
+        <div class="visual-circle circle-one"></div>
+        <div class="visual-circle circle-two"></div>
+
+        <div class="visual-center">
+          <span class="visual-letter">M</span>
+          <span class="visual-caption">THINK MODERN. GROW DIGITAL.</span>
+        </div>
+
+        <div class="visual-label label-top">
+          <span></span>
+          STRATEGY
+        </div>
+
+        <div class="visual-label label-bottom">
+          <span></span>
+          CREATIVITY
+        </div>
+      </div>
+    </div>
+
+    <div class="advantages-grid">
+      @for (advantage of advantages; track advantage.number) {
+        <article class="advantage-card">
+          <div class="advantage-top">
+            <span class="advantage-number">
+              {{ advantage.number }}
+            </span>
+
+            <span class="advantage-icon">
+              {{ advantage.icon }}
+            </span>
+          </div>
+
+          <h3>{{ advantage.title }}</h3>
+
+          <p>{{ advantage.description }}</p>
+
+          <div class="card-line"></div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

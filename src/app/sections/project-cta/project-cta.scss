@@ -1,0 +1,142 @@
+.project-cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 7%;
+  background: #f6f3ed;
+  color: #111;
+  text-align: center;
+}
+
+.cta-container {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  margin: auto;
+}
+
+.cta-glow {
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.18), transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  color: #a17d43;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.cta-container h2 {
+  margin-top: 25px;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+
+  span {
+    display: block;
+    color: #ad8951;
+  }
+}
+
+.cta-container > p {
+  max-width: 680px;
+  margin: 25px auto 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 28px;
+  background: #171717;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+
+  &:hover {
+    background: #c9a96e;
+    color: #111;
+    transform: translateY(-5px);
+  }
+}
+
+.cta-secondary {
+  padding: 17px 25px;
+  border: 1px solid #c7b99f;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+
+  &:hover {
+    border-color: #111;
+    background: #fff;
+  }
+}
+
+.cta-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 75px;
+  color: #8a806f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.cta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9a96e;
+}
+
+@media (max-width: 650px) {
+  .project-cta-section {
+    padding: 85px 6%;
+  }
+
+  .cta-container h2 {
+    letter-spacing: -1.5px;
+  }
+
+  .cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    justify-content: center;
+  }
+
+  .cta-bottom {
+    margin-top: 50px;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,47 @@
+.placeholder-page {
+  min-height: 65vh;
+  padding: 100px 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f6f3ed;
+}
+
+.eyebrow {
+  color: #a98950;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 25px 0 15px;
+  color: #111111;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 400;
+}
+
+p {
+  max-width: 550px;
+  color: #68645d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.back-home {
+  margin-top: 35px;
+  padding: 15px 23px;
+  background: #111111;
+  color: #c9a96e;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.back-home:hover {
+  background: #30291e;
+}

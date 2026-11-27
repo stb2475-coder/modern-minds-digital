@@ -1,0 +1,242 @@
+<header class="site-header">
+  <nav class="navbar">
+    <!-- BRAND -->
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-mark">M</span>
+
+      <span class="brand-text">
+        <strong>MODERN MINDS</strong>
+        <small>DIGITAL AGENCY</small>
+      </span>
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      class="mobile-menu-button"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- NAVIGATION CONTENT -->
+    <div class="nav-content" [class.menu-open]="menuOpen">
+      <div class="nav-links">
+        <!-- HOME -->
+        <a
+          routerLink="/"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          Home
+        </a>
+
+        <!-- SERVICES -->
+        <div
+          class="nav-item"
+          [class.is-open]="activeDropdown === 'services'"
+          (mouseenter)="openDropdown('services')"
+          (mouseleave)="closeDropdown()"
+        >
+          <div class="nav-trigger-row">
+            <a
+              routerLink="/services"
+              routerLinkActive="active-link"
+              class="nav-link"
+              (click)="closeMenu()"
+            >
+              Services
+            </a>
+
+            <button
+              type="button"
+              class="dropdown-arrow"
+              aria-label="Toggle services submenu"
+              [attr.aria-expanded]="activeDropdown === 'services'"
+              (click)="toggleDropdown('services')"
+            >
+              <span class="chevron"></span>
+            </button>
+          </div>
+
+          <!-- SERVICES MEGA MENU -->
+          <div class="mega-menu">
+            <div class="mega-menu-heading">
+              <span>WHAT WE DO</span>
+
+              <h3>Digital solutions for ambitious businesses.</h3>
+
+              <p>Strategy, creativity and technology working together to accelerate your growth.</p>
+
+              <a routerLink="/services" class="view-all-services" (click)="closeMenu()">
+                Explore all services →
+              </a>
+            </div>
+
+            <div class="mega-menu-grid">
+              <a routerLink="/services/web-development" (click)="closeMenu()">
+                <span class="menu-number">01</span>
+                <strong>Website Design & Development</strong>
+                <small>Build a powerful digital presence.</small>
+              </a>
+
+              <a routerLink="/services/seo" (click)="closeMenu()">
+                <span class="menu-number">02</span>
+                <strong>Search Engine Optimization</strong>
+                <small>Improve visibility and organic reach.</small>
+              </a>
+
+              <a routerLink="/services/google-ads" (click)="closeMenu()">
+                <span class="menu-number">03</span>
+                <strong>Google Ads & PPC</strong>
+                <small>Reach customers ready to take action.</small>
+              </a>
+
+              <a routerLink="/services/social-media" (click)="closeMenu()">
+                <span class="menu-number">04</span>
+                <strong>Social Media Marketing</strong>
+                <small>Build engagement and brand awareness.</small>
+              </a>
+
+              <a routerLink="/services/email-marketing" (click)="closeMenu()">
+                <span class="menu-number">05</span>
+                <strong>Email Marketing</strong>
+                <small>Create meaningful customer connections.</small>
+              </a>
+
+              <a routerLink="/services/lead-generation" (click)="closeMenu()">
+                <span class="menu-number">06</span>
+                <strong>Lead Generation & Automation</strong>
+                <small>Turn opportunities into customers.</small>
+              </a>
+            </div>
+
+            <div class="mega-menu-footer">
+              <span>Have a project in mind?</span>
+
+              <a routerLink="/contact" (click)="closeMenu()"> Let's talk ↗ </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div
+          class="nav-item"
+          [class.is-open]="activeDropdown === 'about'"
+          (mouseenter)="openDropdown('about')"
+          (mouseleave)="closeDropdown()"
+        >
+          <div class="nav-trigger-row">
+            <a
+              routerLink="/about"
+              routerLinkActive="active-link"
+              class="nav-link"
+              (click)="closeMenu()"
+            >
+              About
+            </a>
+
+            <button
+              type="button"
+              class="dropdown-arrow"
+              aria-label="Toggle about submenu"
+              [attr.aria-expanded]="activeDropdown === 'about'"
+              (click)="toggleDropdown('about')"
+            >
+              <span class="chevron"></span>
+            </button>
+          </div>
+
+          <!-- ABOUT DROPDOWN -->
+          <div class="standard-dropdown">
+            <a routerLink="/about/our-story" (click)="closeMenu()">
+              <strong>Our Story</strong>
+              <small>Our vision and approach.</small>
+            </a>
+
+            <a routerLink="/about/why-choose-us" (click)="closeMenu()">
+              <strong>Why Choose Us</strong>
+              <small>What makes our approach different.</small>
+            </a>
+
+            <a routerLink="/about/our-process" (click)="closeMenu()">
+              <strong>Our Process</strong>
+              <small>How we work with clients.</small>
+            </a>
+
+            <a routerLink="/about/industries" (click)="closeMenu()">
+              <strong>Industries We Serve</strong>
+              <small>Businesses we help grow.</small>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div
+          class="nav-item"
+          [class.is-open]="activeDropdown === 'contact'"
+          (mouseenter)="openDropdown('contact')"
+          (mouseleave)="closeDropdown()"
+        >
+          <div class="nav-trigger-row">
+            <a
+              routerLink="/contact"
+              routerLinkActive="active-link"
+              class="nav-link"
+              (click)="closeMenu()"
+            >
+              Contact
+            </a>
+
+            <button
+              type="button"
+              class="dropdown-arrow"
+              aria-label="Toggle contact submenu"
+              [attr.aria-expanded]="activeDropdown === 'contact'"
+              (click)="toggleDropdown('contact')"
+            >
+              <span class="chevron"></span>
+            </button>
+          </div>
+
+          <!-- CONTACT DROPDOWN -->
+          <div class="standard-dropdown contact-dropdown">
+            <a routerLink="/contact/consultation" (click)="closeMenu()">
+              <strong>Request a Consultation</strong>
+              <small>Discuss your business goals.</small>
+            </a>
+
+            <a routerLink="/contact/information" (click)="closeMenu()">
+              <strong>Contact Information</strong>
+              <small>Ways to connect with us.</small>
+            </a>
+
+            <a routerLink="/contact/faqs" (click)="closeMenu()">
+              <strong>Frequently Asked Questions</strong>
+              <small>Find answers to common questions.</small>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA BUTTON -->
+      <a routerLink="/contact" class="nav-cta" (click)="closeMenu()">
+        Start a Project
+        <span>↗</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- BACKDROP -->
+  <div
+    class="nav-backdrop"
+    [class.visible]="activeDropdown !== null"
+    (click)="closeDropdown()"
+  ></div>
+</header>
