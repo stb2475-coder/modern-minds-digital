@@ -1,0 +1,270 @@
+<!-- HERO -->
+<section class="social-hero">
+  <div class="hero-content">
+    <span class="eyebrow">SOCIAL MEDIA MARKETING</span>
+
+    <h1>
+      Make Your Brand
+      <span>Impossible to Ignore.</span>
+    </h1>
+
+    <p>
+      Build meaningful connections with your audience through thoughtful social media strategies,
+      creative content and consistent brand communication.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="primary-btn"> Grow Your Social Presence <span>↗</span> </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore Services </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="social-dashboard">
+      <div class="dashboard-header">
+        <div class="dashboard-brand">
+          <span class="dashboard-logo">M.</span>
+          <div>
+            <strong>Brand Studio</strong>
+            <small>Social overview</small>
+          </div>
+        </div>
+
+        <span class="dashboard-menu">•••</span>
+      </div>
+
+      <div class="social-profile">
+        <div class="profile-avatar">M</div>
+
+        <div class="profile-details">
+          <strong>modernbrand</strong>
+          <span>Building something meaningful.</span>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div>
+          <strong>Content</strong>
+          <small>Planned</small>
+        </div>
+        <div>
+          <strong>Community</strong>
+          <small>Engaged</small>
+        </div>
+        <div>
+          <strong>Strategy</strong>
+          <small>Focused</small>
+        </div>
+      </div>
+
+      <div class="social-posts">
+        <div class="post post-one">
+          <span>BRAND</span>
+          <strong>Tell Your Story.</strong>
+        </div>
+
+        <div class="post post-two">
+          <span>CREATE</span>
+          <strong>Think Different.</strong>
+        </div>
+
+        <div class="post post-three">
+          <span>GROW</span>
+          <strong>Build Connections.</strong>
+        </div>
+      </div>
+
+      <div class="dashboard-footer">
+        <span>CONTENT</span>
+        <span>CREATIVITY</span>
+        <span>COMMUNITY</span>
+      </div>
+    </div>
+
+    <div class="floating-social">
+      <span>✦</span>
+      <div>
+        <strong>Creative Direction</strong>
+        <small>Built around your brand</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="social-intro section-padding">
+  <div class="section-heading">
+    <span class="eyebrow">YOUR BRAND. YOUR AUDIENCE.</span>
+
+    <h2>
+      Social Media Is More
+      <span>Than Just Posting.</span>
+    </h2>
+  </div>
+
+  <div class="intro-content">
+    <p>
+      Social media gives businesses an opportunity to communicate their identity, showcase their
+      offerings and develop relationships with potential customers.
+    </p>
+
+    <p>
+      An effective social media presence requires a clear strategy, consistent content, an
+      understanding of each platform and ongoing audience engagement.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="social-services section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHAT WE DO</span>
+
+    <h2>
+      Social Strategies
+      <span>That Bring Brands Together.</span>
+    </h2>
+
+    <p>A connected approach to content, community and social media growth.</p>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.number) {
+      <article class="service-card">
+        <div class="service-top">
+          <span>{{ service.number }}</span>
+          <span class="service-icon">{{ service.icon }}</span>
+        </div>
+
+        <h3>{{ service.title }}</h3>
+
+        <p>{{ service.description }}</p>
+
+        <span class="service-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHERE YOUR AUDIENCE CONNECTS</span>
+
+    <h2>
+      The Right Message.
+      <span>The Right Platform.</span>
+    </h2>
+
+    <p>
+      Different platforms offer different ways to communicate with your audience. Your strategy
+      should reflect where your customers are most relevantly engaged.
+    </p>
+  </div>
+
+  <div class="platform-grid">
+    @for (platform of platforms; track platform.name) {
+      <article class="platform-card">
+        <div class="platform-symbol">{{ platform.symbol }}</div>
+
+        <h3>{{ platform.name }}</h3>
+
+        <p>{{ platform.description }}</p>
+
+        <span class="platform-arrow">↗</span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="social-benefits section-padding">
+  <div class="benefits-content">
+    <span class="eyebrow">WHY SOCIAL MEDIA MATTERS</span>
+
+    <h2>
+      Build Connections
+      <span>That Mean Something.</span>
+    </h2>
+
+    <p>
+      Social media is an opportunity to build familiarity, communicate value and create an ongoing
+      relationship between your brand and its audience.
+    </p>
+
+    <ul>
+      @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          {{ benefit }}
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/contact" class="primary-btn"> Discuss Your Strategy <span>↗</span> </a>
+  </div>
+
+  <div class="benefits-visual">
+    <div class="social-orbit orbit-one"></div>
+    <div class="social-orbit orbit-two"></div>
+    <div class="social-orbit orbit-three"></div>
+
+    <div class="social-center">
+      <span>M</span>
+      <small>YOUR BRAND</small>
+    </div>
+
+    <div class="social-node node-one">♡</div>
+    <div class="social-node node-two">✦</div>
+    <div class="social-node node-three">↗</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="social-process section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">OUR APPROACH</span>
+
+    <h2>
+      From Strategy
+      <span>to Social Growth.</span>
+    </h2>
+
+    <p>
+      A structured approach helps keep your social media activity connected to your wider business
+      objectives.
+    </p>
+  </div>
+
+  <div class="process-grid">
+    @for (step of process; track step.number) {
+      <article class="process-card">
+        <span class="process-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="social-cta">
+  <div class="cta-content">
+    <span class="eyebrow">LET'S MAKE YOUR BRAND SOCIAL</span>
+
+    <h2>
+      Your Audience Is Out There.
+      <span>Let's Connect.</span>
+    </h2>
+
+    <p>
+      Tell us about your business, your audience and the kind of social media presence you want to
+      build. Let's explore the possibilities.
+    </p>
+
+    <a routerLink="/contact" class="primary-btn"> Start a Conversation <span>↗</span> </a>
+  </div>
+</section>

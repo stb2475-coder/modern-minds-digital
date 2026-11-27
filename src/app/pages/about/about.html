@@ -1,0 +1,224 @@
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="hero-background"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">GET TO KNOW US</span>
+
+    <h1>
+      We Think Beyond
+      <span>Digital.</span>
+    </h1>
+
+    <p>
+      We are Modern Minds Digital — a digital growth partner focused on helping businesses build
+      their online presence, connect with the right audience and move forward with confidence.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="gold-button"> Let's Work Together <span>↗</span> </a>
+
+      <a href="#our-story" class="text-link"> Discover Our Story <span>↓</span> </a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>STRATEGY</span>
+    <span class="hero-line"></span>
+    <span>CREATIVITY</span>
+    <span class="hero-line"></span>
+    <span>GROWTH</span>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro-section" id="our-story">
+  <div class="section-label">
+    <span>01 / WHO WE ARE</span>
+  </div>
+
+  <div class="intro-grid">
+    <div class="intro-heading">
+      <span class="eyebrow">MODERN MINDS DIGITAL</span>
+
+      <h2>
+        Digital thinking.
+        <span>Business growth.</span>
+      </h2>
+    </div>
+
+    <div class="intro-content">
+      <p class="intro-lead">
+        Every business has a vision. Our purpose is to help bring that vision into the digital
+        world.
+      </p>
+
+      <p>
+        Modern Minds Digital is being built to bring website development, search engine
+        optimization, paid advertising, social media, email marketing and lead generation together
+        under one digital growth partner.
+      </p>
+
+      <p>
+        We believe successful digital experiences begin with understanding the business behind them.
+        That means listening to your goals, understanding your audience and developing solutions
+        that make sense for your next stage of growth.
+      </p>
+
+      <a routerLink="/contact" class="dark-link"> Start a Conversation <span>↗</span> </a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="mission-section">
+  <div class="mission-card mission-dark">
+    <span class="eyebrow">OUR MISSION</span>
+
+    <div class="mission-symbol">✦</div>
+
+    <h2>
+      Make digital growth
+      <span>more meaningful.</span>
+    </h2>
+
+    <p>
+      Our mission is to help businesses strengthen their digital presence through thoughtful
+      strategy, creative execution and connected marketing solutions.
+    </p>
+  </div>
+
+  <div class="mission-card mission-light">
+    <span class="eyebrow">OUR VISION</span>
+
+    <div class="mission-symbol">◎</div>
+
+    <h2>
+      Build possibilities
+      <span>without boundaries.</span>
+    </h2>
+
+    <p>
+      Our vision is to become a trusted digital growth partner for businesses worldwide by creating
+      valuable, accessible and effective digital experiences.
+    </p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="section-heading">
+    <div class="section-label">
+      <span>02 / WHAT GUIDES US</span>
+    </div>
+
+    <div class="heading-content">
+      <span class="eyebrow">OUR VALUES</span>
+
+      <h2>
+        Principles behind
+        <span>every decision.</span>
+      </h2>
+
+      <p>
+        Our approach is shaped by the way we think, communicate and work towards business goals.
+      </p>
+    </div>
+  </div>
+
+  <div class="values-grid">
+    @for (value of values; track value.number) {
+      <article class="value-card">
+        <span class="value-number">{{ value.number }}</span>
+
+        <div class="value-icon">✧</div>
+
+        <h3>{{ value.title }}</h3>
+
+        <p>{{ value.description }}</p>
+
+        <span class="value-arrow">↗</span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="about-services">
+  <div class="services-heading">
+    <div>
+      <span class="eyebrow">WHAT WE DO</span>
+
+      <h2>
+        One partner.
+        <span>Six digital solutions.</span>
+      </h2>
+    </div>
+
+    <p>
+      We bring essential digital services together to help businesses build, promote and grow their
+      online presence.
+    </p>
+  </div>
+
+  <div class="services-list">
+    @for (service of services; track service.number) {
+      <article class="service-row">
+        <span class="service-number">{{ service.number }}</span>
+
+        <div class="service-info">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+
+        <span class="service-arrow">↗</span>
+      </article>
+    }
+  </div>
+
+  <a routerLink="/services" class="gold-button"> Explore Our Services <span>↗</span> </a>
+</section>
+
+<!-- OUR APPROACH -->
+<section class="approach-section">
+  <div class="approach-content">
+    <span class="eyebrow">HOW WE THINK</span>
+
+    <h2>
+      Good work starts
+      <span>with the right questions.</span>
+    </h2>
+
+    <p>
+      We don't believe in one-size-fits-all digital solutions. Different businesses have different
+      audiences, challenges and ambitions. That's why our approach begins with understanding your
+      requirements before moving into strategy and execution.
+    </p>
+
+    <a routerLink="/contact" class="light-button"> Tell Us About Your Goals <span>↗</span> </a>
+  </div>
+
+  <div class="approach-decoration">
+    <div class="decoration-circle circle-one"></div>
+    <div class="decoration-circle circle-two"></div>
+    <div class="decoration-center">M</div>
+    <span class="decoration-caption">THINK MODERN. GROW DIGITAL.</span>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="about-cta">
+  <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+  <h2>
+    Have a vision?
+    <span>Let's build it together.</span>
+  </h2>
+
+  <p>
+    Tell us about your business, your goals and where you want to go. Let's explore how digital can
+    help you move forward.
+  </p>
+
+  <a routerLink="/contact" class="gold-button"> Start Your Project <span>↗</span> </a>
+</section>

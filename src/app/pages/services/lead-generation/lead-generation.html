@@ -1,0 +1,280 @@
+<!-- HERO -->
+<section class="lead-hero">
+  <div class="hero-content">
+    <span class="eyebrow">LEAD GENERATION & AUTOMATION</span>
+
+    <h1>
+      Turn Interest
+      <span>Into Opportunity.</span>
+    </h1>
+
+    <p>
+      Build a more organized path from attracting potential customers to capturing enquiries,
+      nurturing relationships and supporting business growth.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="primary-btn"> Build Your Lead Strategy <span>↗</span> </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore Services </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="lead-dashboard">
+      <div class="dashboard-header">
+        <div>
+          <span class="dashboard-eyebrow">MARKETING OVERVIEW</span>
+          <h3>Lead Journey</h3>
+        </div>
+
+        <span class="dashboard-status">WORKFLOW CONCEPT</span>
+      </div>
+
+      <div class="journey-step">
+        <div class="journey-icon">◎</div>
+
+        <div class="journey-details">
+          <strong>Audience Discovery</strong>
+          <small>Reach relevant people</small>
+        </div>
+
+        <span class="journey-number">01</span>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-step">
+        <div class="journey-icon">✉</div>
+
+        <div class="journey-details">
+          <strong>Enquiry Capture</strong>
+          <small>Collect prospect details</small>
+        </div>
+
+        <span class="journey-number">02</span>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-step">
+        <div class="journey-icon">⌁</div>
+
+        <div class="journey-details">
+          <strong>Automated Follow-up</strong>
+          <small>Support communication</small>
+        </div>
+
+        <span class="journey-number">03</span>
+      </div>
+
+      <div class="journey-connector"></div>
+
+      <div class="journey-step">
+        <div class="journey-icon">↗</div>
+
+        <div class="journey-details">
+          <strong>Business Opportunity</strong>
+          <small>Review and take action</small>
+        </div>
+
+        <span class="journey-number">04</span>
+      </div>
+
+      <div class="dashboard-bottom">
+        <span>ATTRACT</span>
+        <span>CAPTURE</span>
+        <span>NURTURE</span>
+        <span>GROW</span>
+      </div>
+    </div>
+
+    <div class="floating-lead">
+      <span>✦</span>
+      <div>
+        <strong>Connected Marketing</strong>
+        <small>One organized journey</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="lead-intro section-padding">
+  <div class="section-heading">
+    <span class="eyebrow">BEYOND GETTING TRAFFIC</span>
+
+    <h2>
+      Create a Clear Path
+      <span>From Visitor to Enquiry.</span>
+    </h2>
+  </div>
+
+  <div class="intro-content">
+    <p>
+      Attracting visitors is only one part of digital marketing. Businesses also need a clear way to
+      help interested people understand their offerings and make an enquiry.
+    </p>
+
+    <p>
+      Lead generation combines relevant traffic, useful landing pages, enquiry forms and follow-up
+      communication to create a more organized customer acquisition process.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="lead-services section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHAT WE DO</span>
+
+    <h2>
+      Build a Smarter
+      <span>Lead Generation System.</span>
+    </h2>
+
+    <p>
+      Bring the important parts of your customer acquisition process together with a connected
+      marketing approach.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.number) {
+      <article class="service-card">
+        <div class="service-top">
+          <span>{{ service.number }}</span>
+          <span class="service-icon">{{ service.icon }}</span>
+        </div>
+
+        <h3>{{ service.title }}</h3>
+
+        <p>{{ service.description }}</p>
+
+        <span class="service-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- LEAD SOURCES -->
+<section class="lead-sources section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHERE OPPORTUNITIES BEGIN</span>
+
+    <h2>
+      Connect Multiple
+      <span>Lead Sources.</span>
+    </h2>
+
+    <p>
+      Potential customers can discover your business through different channels. A connected
+      strategy helps bring these opportunities into one organized process.
+    </p>
+  </div>
+
+  <div class="source-grid">
+    @for (source of leadSources; track source.number) {
+      <article class="source-card">
+        <span class="source-number">{{ source.number }}</span>
+
+        <div class="source-decoration">↗</div>
+
+        <h3>{{ source.title }}</h3>
+
+        <p>{{ source.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="lead-benefits section-padding">
+  <div class="benefits-content">
+    <span class="eyebrow">WHY LEAD GENERATION MATTERS</span>
+
+    <h2>
+      Don't Lose Sight
+      <span>of Opportunities.</span>
+    </h2>
+
+    <p>
+      A structured lead generation process helps businesses understand where enquiries come from,
+      organize prospect information and maintain consistent communication.
+    </p>
+
+    <ul>
+      @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          {{ benefit }}
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/contact" class="primary-btn"> Discuss Your Requirements <span>↗</span> </a>
+  </div>
+
+  <div class="benefits-visual">
+    <div class="lead-orbit orbit-one"></div>
+    <div class="lead-orbit orbit-two"></div>
+    <div class="lead-orbit orbit-three"></div>
+
+    <div class="lead-center">
+      <span>M</span>
+      <small>OPPORTUNITY</small>
+    </div>
+
+    <div class="lead-node node-one">01</div>
+    <div class="lead-node node-two">02</div>
+    <div class="lead-node node-three">03</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="lead-process section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">OUR APPROACH</span>
+
+    <h2>
+      Four Stages.
+      <span>One Connected Journey.</span>
+    </h2>
+
+    <p>
+      We approach lead generation as an ongoing process rather than a collection of disconnected
+      marketing activities.
+    </p>
+  </div>
+
+  <div class="process-grid">
+    @for (step of process; track step.number) {
+      <article class="process-card">
+        <span class="process-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="lead-cta">
+  <div class="cta-content">
+    <span class="eyebrow">LET'S CREATE NEW OPPORTUNITIES</span>
+
+    <h2>
+      More Than Visitors.
+      <span>Meaningful Enquiries.</span>
+    </h2>
+
+    <p>
+      Tell us about your business, your target customers and your lead generation goals. Let's
+      explore a practical strategy for your next stage of growth.
+    </p>
+
+    <a routerLink="/contact" class="primary-btn"> Start a Conversation <span>↗</span> </a>
+  </div>
+</section>

@@ -1,0 +1,740 @@
+:host {
+  display: block;
+  color: #171717;
+}
+
+$black: #111111;
+$gold: #c9a96e;
+$ivory: #f6f3ed;
+$white: #ffffff;
+
+.section-padding {
+  padding: 110px 8%;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: $gold;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+h1,
+h2 {
+  letter-spacing: -2px;
+}
+
+// HERO
+
+.ads-hero {
+  min-height: 680px;
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(201, 169, 110, 0.15), transparent 35%), $black;
+  color: $white;
+}
+
+.hero-content {
+  max-width: 680px;
+
+  h1 {
+    font-size: clamp(43px, 5.2vw, 70px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin: 0 0 28px;
+
+    span {
+      display: block;
+      color: $gold;
+    }
+  }
+
+  p {
+    max-width: 570px;
+    color: #bcbcbc;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.primary-btn,
+.secondary-btn {
+  min-height: 54px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.primary-btn {
+  background: $gold;
+  color: $black;
+
+  &:hover {
+    background: $white;
+    transform: translateY(-4px);
+  }
+}
+
+.secondary-btn {
+  border: 1px solid #555;
+  color: $white;
+
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+}
+
+// CAMPAIGN VISUAL
+
+.hero-visual {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.campaign-window {
+  width: min(100%, 430px);
+  padding: 22px;
+  background: $ivory;
+  color: $black;
+  border-radius: 9px;
+  transform: rotate(2deg);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+}
+
+.window-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd6c8;
+
+  > span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #777;
+  }
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $gold;
+  }
+}
+
+.campaign-heading {
+  margin: 24px 0 15px;
+
+  > span:first-child {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+}
+
+.campaign-status {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 9px;
+  color: #777;
+
+  i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #9a875f;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+}
+
+.ad-preview {
+  padding: 23px;
+  background: $white;
+  border: 1px solid #e6e0d4;
+
+  .ad-label {
+    display: inline-block;
+    border: 1px solid #b7a27d;
+    padding: 3px 7px;
+    font-size: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ad-url {
+    font-size: 9px;
+    color: #777;
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    font-size: 17px;
+    color: #8c6b3c;
+    margin: 0 0 10px;
+    line-height: 1.4;
+  }
+
+  p {
+    color: #777;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .ad-link {
+    margin-top: 15px;
+    color: #947548;
+    font-size: 10px;
+    font-weight: 800;
+  }
+}
+
+.campaign-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+
+  div {
+    padding: 10px;
+    background: #ebe5d9;
+  }
+
+  span,
+  small {
+    display: block;
+  }
+
+  span {
+    color: #a37b3f;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  small {
+    margin-top: 5px;
+    font-size: 9px;
+    color: #777;
+  }
+}
+
+.floating-ad-label {
+  position: absolute;
+  bottom: 25px;
+  left: -15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: $white;
+  color: $black;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+
+  > span {
+    color: $gold;
+    font-size: 28px;
+  }
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  small {
+    color: #777;
+    font-size: 10px;
+    margin-top: 4px;
+  }
+}
+
+// HEADINGS
+
+.section-heading {
+  max-width: 750px;
+
+  h2 {
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+
+    span {
+      color: #b18b50;
+    }
+  }
+
+  p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  &.centered {
+    text-align: center;
+    margin: 0 auto 55px;
+  }
+}
+
+// INTRO
+
+.ads-intro {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 90px;
+  background: $white;
+}
+
+.intro-description {
+  p {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+  }
+}
+
+// SERVICES
+
+.ads-services {
+  background: $ivory;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  min-height: 260px;
+  padding: 32px;
+  background: $white;
+  border: 1px solid #ebe7df;
+  transition: 0.35s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: $gold;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+
+    .service-line {
+      width: 65px;
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+    margin: 25px 0 13px;
+  }
+
+  p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.service-top {
+  display: flex;
+  justify-content: space-between;
+  color: #a37b3f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.service-star {
+  font-size: 24px;
+}
+
+.service-line {
+  display: block;
+  width: 30px;
+  height: 2px;
+  margin-top: 25px;
+  background: $gold;
+  transition: 0.3s ease;
+}
+
+// BENEFITS
+
+.ads-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  background: $white;
+}
+
+.benefits-content {
+  h2 {
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+
+    span {
+      display: block;
+      color: #b18b50;
+    }
+  }
+
+  > p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #555;
+  }
+}
+
+.check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background: $ivory;
+  color: #a37b3f;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.benefits-visual {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: $black;
+}
+
+.ads-orbit {
+  position: absolute;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 180px;
+  height: 180px;
+}
+
+.orbit-two {
+  width: 280px;
+  height: 280px;
+}
+
+.orbit-three {
+  width: 380px;
+  height: 380px;
+}
+
+.ads-center {
+  width: 125px;
+  height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid $gold;
+  border-radius: 50%;
+  color: $gold;
+
+  span {
+    font-size: 38px;
+    font-weight: 800;
+  }
+
+  small {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+.orbit-tag {
+  position: absolute;
+  padding: 10px 16px;
+  background: $ivory;
+  color: $black;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tag-one {
+  top: 65px;
+  left: 40px;
+}
+
+.tag-two {
+  right: 30px;
+  top: 180px;
+}
+
+.tag-three {
+  bottom: 65px;
+  left: 65px;
+}
+
+// CAMPAIGN AREAS
+
+.campaign-section {
+  background: $ivory;
+}
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.campaign-card {
+  padding: 30px 23px;
+  background: $white;
+  border-bottom: 2px solid $gold;
+  transition: 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+  }
+
+  p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+.campaign-icon {
+  color: #a37b3f;
+  font-size: 30px;
+}
+
+// PROCESS
+
+.ads-process {
+  background: $white;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.process-card {
+  padding: 30px 25px;
+  border-top: 2px solid $gold;
+  background: $ivory;
+
+  h3 {
+    font-size: 19px;
+    margin: 25px 0 12px;
+  }
+
+  p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+.process-number {
+  color: #a37b3f;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+// CTA
+
+.ads-cta {
+  padding: 100px 8%;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(201, 169, 110, 0.15), transparent 50%), $black;
+  color: $white;
+}
+
+.cta-content {
+  max-width: 760px;
+  margin: 0 auto;
+
+  h2 {
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+
+    span {
+      display: block;
+      color: $gold;
+    }
+  }
+
+  p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #bcbcbc;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
+
+// RESPONSIVE
+
+@media (max-width: 1000px) {
+  .section-padding {
+    padding: 85px 6%;
+  }
+
+  .ads-hero {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 30px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .campaign-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ads-benefits {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ads-hero {
+    grid-template-columns: 1fr;
+    padding: 80px 6%;
+  }
+
+  .hero-visual {
+    min-height: 370px;
+  }
+
+  .ads-intro,
+  .ads-benefits {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .section-padding {
+    padding: 75px 6%;
+  }
+
+  .services-grid,
+  .campaign-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-visual {
+    min-height: 350px;
+  }
+
+  .orbit-three {
+    width: 300px;
+    height: 300px;
+  }
+
+  .orbit-two {
+    width: 230px;
+    height: 230px;
+  }
+
+  .orbit-one {
+    width: 150px;
+    height: 150px;
+  }
+
+  .tag-one {
+    left: 15px;
+  }
+
+  .tag-two {
+    right: 10px;
+  }
+
+  .tag-three {
+    left: 25px;
+  }
+
+  .ads-cta {
+    padding: 80px 6%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .campaign-window {
+    padding: 15px;
+  }
+
+  .ad-preview {
+    padding: 16px;
+  }
+}

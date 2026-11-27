@@ -1,0 +1,202 @@
+<!-- HERO -->
+<section class="web-hero">
+  <div class="hero-content">
+    <span class="eyebrow">WEBSITE DESIGN & DEVELOPMENT</span>
+
+    <h1>
+      Your Business Deserves
+      <span>A Powerful Website.</span>
+    </h1>
+
+    <p>
+      We create modern, responsive and thoughtfully designed websites that help businesses establish
+      their digital presence and connect with the right audience.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="primary-btn"> Start Your Project <span>↗</span> </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore Services </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-card">
+      <div class="browser-bar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="website-preview">
+        <div class="preview-nav">
+          <div class="preview-logo">M.</div>
+          <div class="preview-links">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="preview-content">
+          <div class="preview-label">DIGITAL EXPERIENCES</div>
+          <div class="preview-heading"></div>
+          <div class="preview-heading short"></div>
+          <div class="preview-description"></div>
+          <div class="preview-description small"></div>
+          <div class="preview-button"></div>
+        </div>
+
+        <div class="preview-bottom">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-label">
+      <span class="floating-icon">✦</span>
+      <div>
+        <strong>Modern Design</strong>
+        <small>Built around your brand</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="web-intro section-padding">
+  <div class="section-heading">
+    <span class="eyebrow">YOUR DIGITAL FOUNDATION</span>
+
+    <h2>
+      More Than Just a Website.
+      <span>A Digital Experience.</span>
+    </h2>
+  </div>
+
+  <p class="intro-description">
+    Your website is often one of the first places potential customers interact with your business.
+    It should communicate trust, explain what you offer and make it easy for visitors to take the
+    next step. At Modern Minds Digital, we focus on creating digital experiences that bring together
+    design, functionality and business objectives.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHAT WE CREATE</span>
+
+    <h2>
+      Website Solutions
+      <span>For Modern Businesses.</span>
+    </h2>
+
+    <p>Flexible website solutions designed around different business needs.</p>
+  </div>
+
+  <div class="features-grid">
+    @for (feature of features; track feature.number) {
+      <article class="feature-card">
+        <span class="feature-number">{{ feature.number }}</span>
+
+        <div class="feature-icon">✦</div>
+
+        <h3>{{ feature.title }}</h3>
+
+        <p>{{ feature.description }}</p>
+
+        <span class="feature-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section section-padding">
+  <div class="benefits-content">
+    <span class="eyebrow">WHY YOUR WEBSITE MATTERS</span>
+
+    <h2>
+      Turn Your Online Presence
+      <span>Into an Opportunity.</span>
+    </h2>
+
+    <p>
+      A thoughtfully developed website can help your business communicate more effectively, build
+      credibility and create opportunities for meaningful customer engagement.
+    </p>
+
+    <ul>
+      @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          {{ benefit }}
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/contact" class="primary-btn"> Discuss Your Website <span>↗</span> </a>
+  </div>
+
+  <div class="benefits-visual">
+    <div class="benefit-circle circle-one"></div>
+    <div class="benefit-circle circle-two"></div>
+
+    <div class="benefit-center">
+      <span>M</span>
+      <small>MODERN MINDS DIGITAL</small>
+    </div>
+
+    <div class="benefit-tag tag-one">Design</div>
+    <div class="benefit-tag tag-two">Experience</div>
+    <div class="benefit-tag tag-three">Performance</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">HOW WE WORK</span>
+
+    <h2>
+      From First Idea
+      <span>To Website Launch.</span>
+    </h2>
+
+    <p>A clear process helps us understand your requirements and move your project forward.</p>
+  </div>
+
+  <div class="process-grid">
+    @for (step of process; track step.number) {
+      <article class="process-card">
+        <span class="process-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="web-cta">
+  <div class="cta-content">
+    <span class="eyebrow">LET'S BUILD SOMETHING MEANINGFUL</span>
+
+    <h2>
+      Ready to Build Your
+      <span>Digital Presence?</span>
+    </h2>
+
+    <p>
+      Tell us about your business and what you want your website to achieve. Let's explore how we
+      can bring your vision to life.
+    </p>
+
+    <a routerLink="/contact" class="primary-btn"> Start a Conversation <span>↗</span> </a>
+  </div>
+</section>

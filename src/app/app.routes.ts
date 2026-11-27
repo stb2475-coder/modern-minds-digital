@@ -1,113 +1,112 @@
 import { Routes } from '@angular/router';
 
+// Main page imports
 import { Home } from './pages/home/home';
 import { Contact } from './pages/contact/contact';
+import { About } from './pages/about/about';
+import { Services } from './pages/services/services';
+
+// About page imports
+import { WhyChooseUsPage } from './pages/about/why-choose-us/why-choose-us';
+
+// Individual service page imports
+import { WebDevelopment } from './pages/services/web-development/web-development';
+import { Seo } from './pages/services/seo/seo';
+import { GoogleAds } from './pages/services/google-ads/google-ads';
+import { SocialMedia } from './pages/services/social-media/social-media';
+import { EmailMarketing } from './pages/services/email-marketing/email-marketing';
+import { LeadGeneration } from './pages/services/lead-generation/lead-generation';
+
 import { PagePlaceholder } from './pages/page-placeholder/page-placeholder';
 
 export const routes: Routes = [
-  // HOME PAGE
+  // HOME
   {
     path: '',
     component: Home,
   },
 
-  // SERVICES
+  // SERVICES OVERVIEW
   {
     path: 'services',
-    component: PagePlaceholder,
-    data: {
-      title: 'Our Digital Services',
-      description: 'Explore our complete range of digital growth solutions.',
-    },
+    component: Services,
   },
+
+  // WEBSITE DESIGN & DEVELOPMENT
   {
     path: 'services/web-development',
-    component: PagePlaceholder,
-    data: {
-      title: 'Website Design & Development',
-      description: 'We create modern, responsive websites that help businesses grow.',
-    },
+    component: WebDevelopment,
   },
+
+  // SEO
   {
     path: 'services/seo',
-    component: PagePlaceholder,
-    data: {
-      title: 'Search Engine Optimization',
-      description: 'Improve your online visibility and attract organic traffic.',
-    },
+    component: Seo,
   },
+
+  // GOOGLE ADS & PPC
   {
     path: 'services/google-ads',
-    component: PagePlaceholder,
-    data: {
-      title: 'Google Ads & PPC',
-      description: 'Reach the right audience through strategic paid advertising.',
-    },
+    component: GoogleAds,
   },
+
+  // SOCIAL MEDIA MARKETING
   {
     path: 'services/social-media',
-    component: PagePlaceholder,
-    data: {
-      title: 'Social Media Marketing',
-      description: 'Build your brand and connect with your target audience.',
-    },
+    component: SocialMedia,
   },
+
+  // EMAIL MARKETING
   {
     path: 'services/email-marketing',
-    component: PagePlaceholder,
-    data: {
-      title: 'Email Marketing',
-      description: 'Build meaningful customer relationships through email campaigns.',
-    },
+    component: EmailMarketing,
   },
+
+  // LEAD GENERATION & MARKETING AUTOMATION
   {
     path: 'services/lead-generation',
-    component: PagePlaceholder,
-    data: {
-      title: 'Lead Generation & Automation',
-      description: 'Attract qualified leads and improve your conversion process.',
-    },
+    component: LeadGeneration,
   },
 
   // ABOUT
   {
     path: 'about',
-    component: PagePlaceholder,
-    data: {
-      title: 'About Modern Minds Digital',
-      description: 'Discover our vision, approach and commitment to digital growth.',
-    },
+    component: About,
   },
+
+  // WHY CHOOSE US
+  {
+    path: 'about/why-choose-us',
+    component: WhyChooseUsPage,
+  },
+
+  // OUR STORY
   {
     path: 'about/our-story',
     component: PagePlaceholder,
     data: {
       title: 'Our Story',
-      description: 'Learn about the vision behind Modern Minds Digital.',
+      description: 'Discover the thinking behind Modern Minds Digital.',
     },
   },
-  {
-    path: 'about/why-choose-us',
-    component: PagePlaceholder,
-    data: {
-      title: 'Why Choose Us',
-      description: 'Discover our approach to building meaningful digital growth.',
-    },
-  },
+
+  // OUR PROCESS
   {
     path: 'about/our-process',
     component: PagePlaceholder,
     data: {
       title: 'Our Process',
-      description: 'Explore how we plan, execute and optimize digital strategies.',
+      description: 'Discover how we approach digital projects.',
     },
   },
+
+  // INDUSTRIES
   {
     path: 'about/industries',
     component: PagePlaceholder,
     data: {
       title: 'Industries We Serve',
-      description: 'Explore the industries we aim to support with digital solutions.',
+      description: 'Explore the types of businesses we aim to support.',
     },
   },
 
@@ -116,22 +115,28 @@ export const routes: Routes = [
     path: 'contact',
     component: Contact,
   },
+
+  // CONSULTATION
   {
     path: 'contact/consultation',
     component: PagePlaceholder,
     data: {
       title: 'Book a Consultation',
-      description: "Let's discuss your goals and explore how we can help.",
+      description: "Let's discuss your business goals and requirements.",
     },
   },
+
+  // CONTACT INFORMATION
   {
     path: 'contact/information',
     component: PagePlaceholder,
     data: {
       title: 'Contact Information',
-      description: 'Find out how to connect with Modern Minds Digital.',
+      description: 'Find out how to get in touch with Modern Minds Digital.',
     },
   },
+
+  // FAQ
   {
     path: 'contact/faqs',
     component: PagePlaceholder,

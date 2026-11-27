@@ -1,0 +1,246 @@
+<!-- HERO -->
+<section class="ads-hero">
+  <div class="hero-content">
+    <span class="eyebrow">GOOGLE ADS & PAID ADVERTISING</span>
+
+    <h1>
+      Reach the Right People.
+      <span>At the Right Moment.</span>
+    </h1>
+
+    <p>
+      Connect your business with potential customers through strategically planned paid advertising
+      campaigns. We focus on relevant targeting, thoughtful messaging and meaningful performance
+      measurement.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="primary-btn"> Discuss Your Campaign <span>↗</span> </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore Services </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="campaign-window">
+      <div class="window-top">
+        <div class="window-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <span>CAMPAIGN OVERVIEW</span>
+      </div>
+
+      <div class="campaign-heading">
+        <span>YOUR ADVERTISEMENT</span>
+        <div class="campaign-status"><i></i> Campaign concept</div>
+      </div>
+
+      <div class="ad-preview">
+        <div class="ad-label">Sponsored</div>
+        <div class="ad-url">yourbusiness.com</div>
+        <h3>Your Business. Your Next Opportunity.</h3>
+        <p>Discover professional solutions designed around your business needs.</p>
+        <div class="ad-link">Learn More ↗</div>
+      </div>
+
+      <div class="campaign-footer">
+        <div>
+          <span>01</span>
+          <small>Targeting</small>
+        </div>
+        <div>
+          <span>02</span>
+          <small>Messaging</small>
+        </div>
+        <div>
+          <span>03</span>
+          <small>Measurement</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-ad-label">
+      <span>↗</span>
+      <div>
+        <strong>Paid Advertising</strong>
+        <small>Strategically planned</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="ads-intro section-padding">
+  <div class="section-heading">
+    <span class="eyebrow">TURN SEARCH INTENT INTO OPPORTUNITY</span>
+
+    <h2>
+      Be Present When
+      <span>Customers Are Searching.</span>
+    </h2>
+  </div>
+
+  <div class="intro-description">
+    <p>
+      Paid advertising gives businesses the opportunity to appear in relevant search results and
+      reach audiences through advertising platforms.
+    </p>
+
+    <p>
+      A successful campaign requires more than simply publishing an advertisement. It involves
+      understanding customer intent, choosing relevant keywords, creating useful messaging and
+      measuring results.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="ads-services section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">OUR ADVERTISING SOLUTIONS</span>
+
+    <h2>
+      Campaigns Built Around
+      <span>Your Business Goals.</span>
+    </h2>
+
+    <p>
+      We focus on the important elements of paid advertising to create structured and measurable
+      campaigns.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.number) {
+      <article class="service-card">
+        <div class="service-top">
+          <span>{{ service.number }}</span>
+          <span class="service-star">✦</span>
+        </div>
+
+        <h3>{{ service.title }}</h3>
+
+        <p>{{ service.description }}</p>
+
+        <span class="service-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="ads-benefits section-padding">
+  <div class="benefits-content">
+    <span class="eyebrow">WHY PAID ADVERTISING</span>
+
+    <h2>
+      Put Your Advertising
+      <span>Budget to Work Strategically.</span>
+    </h2>
+
+    <p>
+      Paid campaigns can help businesses reach relevant audiences and understand how advertising
+      contributes to their marketing objectives. Performance depends on factors such as competition,
+      budget, targeting, offer and landing page experience.
+    </p>
+
+    <ul>
+      @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          {{ benefit }}
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/contact" class="primary-btn"> Explore Advertising <span>↗</span> </a>
+  </div>
+
+  <div class="benefits-visual">
+    <div class="ads-orbit orbit-one"></div>
+    <div class="ads-orbit orbit-two"></div>
+    <div class="ads-orbit orbit-three"></div>
+
+    <div class="ads-center">
+      <span>ADS</span>
+      <small>SMART CAMPAIGNS</small>
+    </div>
+
+    <div class="orbit-tag tag-one">Reach</div>
+    <div class="orbit-tag tag-two">Engage</div>
+    <div class="orbit-tag tag-three">Measure</div>
+  </div>
+</section>
+
+<!-- CAMPAIGN AREAS -->
+<section class="campaign-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">CAMPAIGN FUNDAMENTALS</span>
+
+    <h2>
+      Every Detail Has
+      <span>a Purpose.</span>
+    </h2>
+
+    <p>
+      Strong advertising combines the right audience, relevant messaging and meaningful measurement.
+    </p>
+  </div>
+
+  <div class="campaign-grid">
+    @for (area of campaignAreas; track area.title) {
+      <article class="campaign-card">
+        <span class="campaign-icon">{{ area.icon }}</span>
+
+        <h3>{{ area.title }}</h3>
+
+        <p>{{ area.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="ads-process section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">OUR CAMPAIGN PROCESS</span>
+
+    <h2>
+      From Planning
+      <span>to Performance Review.</span>
+    </h2>
+  </div>
+
+  <div class="process-grid">
+    @for (step of process; track step.number) {
+      <article class="process-card">
+        <span class="process-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="ads-cta">
+  <div class="cta-content">
+    <span class="eyebrow">READY TO REACH YOUR AUDIENCE?</span>
+
+    <h2>
+      Let's Create
+      <span>Smarter Campaigns.</span>
+    </h2>
+
+    <p>
+      Tell us about your business, target audience and advertising goals. Let's explore a paid
+      advertising strategy suited to your requirements.
+    </p>
+
+    <a routerLink="/contact" class="primary-btn"> Start a Conversation <span>↗</span> </a>
+  </div>
+</section>

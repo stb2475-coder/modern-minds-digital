@@ -1,0 +1,164 @@
+<!-- HERO -->
+<section class="services-hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">OUR DIGITAL EXPERTISE</span>
+
+    <h1>
+      Everything Your Business
+      <span>Needs to Grow.</span>
+    </h1>
+
+    <p>
+      From building your online presence to reaching the right audience, explore digital solutions
+      designed to support your business goals.
+    </p>
+
+    <a routerLink="/contact" class="gold-button"> Discuss Your Project <span>↗</span> </a>
+  </div>
+
+  <div class="hero-bottom">
+    <span>DESIGN</span>
+    <span class="hero-divider"></span>
+    <span>MARKETING</span>
+    <span class="hero-divider"></span>
+    <span>GROWTH</span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="services-intro">
+  <div class="intro-label">01 / WHAT WE OFFER</div>
+
+  <div class="intro-content">
+    <div>
+      <span class="eyebrow">CONNECTED DIGITAL SOLUTIONS</span>
+
+      <h2>
+        Your goals deserve
+        <span>the right strategy.</span>
+      </h2>
+    </div>
+
+    <p>
+      A successful digital presence involves more than one activity. Your website, search
+      visibility, advertising and customer communication should work towards the same business
+      objectives. Our six service areas are designed to help bring those activities together.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="services-main">
+  <div class="services-topline">
+    <span class="eyebrow">EXPLORE OUR SERVICES</span>
+    <span class="service-count">06 CORE SERVICES</span>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.number) {
+      <article class="service-card">
+        <div class="card-top">
+          <span class="card-number">{{ service.number }}</span>
+          <span class="card-icon">{{ service.icon }}</span>
+        </div>
+
+        <div class="card-content">
+          <h3>{{ service.title }}</h3>
+
+          <p>{{ service.description }}</p>
+        </div>
+
+        <div class="card-bottom">
+          <span>{{ service.benefit }}</span>
+
+          <a [routerLink]="service.route" [attr.aria-label]="'Explore ' + service.title">
+            <span>Explore</span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- INTEGRATED APPROACH -->
+<section class="integrated-section">
+  <div class="integrated-content">
+    <span class="eyebrow">A CONNECTED APPROACH</span>
+
+    <h2>
+      Different services.
+      <span>One clear direction.</span>
+    </h2>
+
+    <p>
+      Your website creates your digital foundation. SEO and advertising help people discover you.
+      Social media and email help you build relationships. Lead generation and automation help
+      organize opportunities.
+    </p>
+
+    <p>
+      Depending on your goals, these services can be considered individually or as part of a broader
+      digital strategy.
+    </p>
+
+    <a routerLink="/contact" class="light-button"> Find the Right Solution <span>↗</span> </a>
+  </div>
+
+  <div class="integrated-visual">
+    <div class="visual-orbit orbit-one"></div>
+    <div class="visual-orbit orbit-two"></div>
+    <div class="visual-center">M</div>
+
+    <span class="orbit-label label-top">STRATEGY</span>
+    <span class="orbit-label label-right">DESIGN</span>
+    <span class="orbit-label label-bottom">MARKETING</span>
+    <span class="orbit-label label-left">GROWTH</span>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-heading">
+    <span class="eyebrow">HOW WE APPROACH YOUR PROJECT</span>
+
+    <h2>
+      A thoughtful process.
+      <span>From start to finish.</span>
+    </h2>
+
+    <p>
+      Every project is different, but a clear process helps keep expectations, priorities and
+      communication aligned.
+    </p>
+  </div>
+
+  <div class="process-grid">
+    @for (item of approach; track item.number) {
+      <article class="process-card">
+        <span class="process-number">{{ item.number }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="services-cta">
+  <span class="eyebrow">LET'S TALK ABOUT YOUR GOALS</span>
+
+  <h2>
+    The next step in your
+    <span>digital journey starts here.</span>
+  </h2>
+
+  <p>
+    Tell us what you're looking to achieve. We'll help you explore the services that may be right
+    for your business.
+  </p>
+
+  <a routerLink="/contact" class="gold-button"> Start a Conversation <span>↗</span> </a>
+</section>
