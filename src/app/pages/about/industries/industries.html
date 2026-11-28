@@ -1,0 +1,216 @@
+<section class="industries-page">
+  <!-- HERO -->
+  <section class="industries-hero">
+    <div class="hero-decoration hero-decoration-one"></div>
+    <div class="hero-decoration hero-decoration-two"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow"> INDUSTRIES WE SERVE </span>
+
+      <h1>
+        Different Businesses.<br />
+        <span>One Digital Direction.</span>
+      </h1>
+
+      <p>
+        Every business has its own goals, challenges and audience. We bring digital services
+        together to support the needs of businesses at different stages of growth.
+      </p>
+
+      <a routerLink="/contact" class="gold-button">
+        Discuss Your Business
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="hero-caption">
+      <span>STRATEGY</span>
+      <span class="caption-line"></span>
+      <span>CREATIVITY</span>
+      <span class="caption-line"></span>
+      <span>DIGITAL GROWTH</span>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="industry-intro section-padding">
+    <div class="section-label">
+      <span></span>
+      WHO WE SUPPORT
+    </div>
+
+    <div class="intro-grid">
+      <h2>
+        Your business is unique.<br />
+        <span>Your digital strategy should be too.</span>
+      </h2>
+
+      <div class="intro-copy">
+        <p>
+          The right digital approach depends on your business model, audience, goals and stage of
+          growth.
+        </p>
+
+        <p>
+          We aim to work with startups, growing businesses, ecommerce brands and professional
+          service providers to explore practical digital solutions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRY CARDS -->
+  <section class="industry-list section-padding">
+    <div class="section-heading">
+      <div class="section-label">
+        <span></span>
+        BUSINESS TYPES
+      </div>
+
+      <h2>
+        Digital support for<br />
+        <span>your kind of business.</span>
+      </h2>
+
+      <p>Explore the business categories we aim to support through our digital services.</p>
+    </div>
+
+    <div class="industry-grid">
+      @for (industry of industries; track industry.number) {
+        <article class="industry-card">
+          <div class="card-top">
+            <span class="industry-number">
+              {{ industry.number }}
+            </span>
+
+            <span class="industry-icon">
+              {{ industry.icon }}
+            </span>
+          </div>
+
+          <span class="industry-subtitle">
+            {{ industry.subtitle }}
+          </span>
+
+          <h3>{{ industry.name }}</h3>
+
+          <p class="industry-description">
+            {{ industry.description }}
+          </p>
+
+          <div class="card-divider"></div>
+
+          <span class="opportunities-label"> DIGITAL OPPORTUNITIES </span>
+
+          <ul>
+            @for (opportunity of industry.opportunities; track opportunity) {
+              <li>
+                <span>↗</span>
+                {{ opportunity }}
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- GLOBAL APPROACH -->
+  <section class="global-section section-padding">
+    <div class="global-content">
+      <div class="section-label">
+        <span></span>
+        A WORLDWIDE MINDSET
+      </div>
+
+      <h2>
+        Digital has no<br />
+        <span>geographical limits.</span>
+      </h2>
+
+      <p>
+        Modern Minds Digital is building its services for businesses worldwide. We welcome project
+        enquiries from different markets and business backgrounds.
+      </p>
+
+      <a routerLink="/contact" class="outline-button">
+        Let's Connect
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="global-visual" aria-hidden="true">
+      <div class="global-ring ring-one"></div>
+      <div class="global-ring ring-two"></div>
+      <div class="global-ring ring-three"></div>
+
+      <div class="global-center">
+        <span class="global-m">M</span>
+        <span class="global-center-label">THINK MODERN</span>
+      </div>
+
+      <span class="global-point point-one"></span>
+      <span class="global-point point-two"></span>
+      <span class="global-point point-three"></span>
+      <span class="global-point point-four"></span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="industry-services section-padding">
+    <div class="section-heading">
+      <div class="section-label">
+        <span></span>
+        CONNECTED SERVICES
+      </div>
+
+      <h2>
+        The right services.<br />
+        <span>For your business goals.</span>
+      </h2>
+
+      <p>
+        Depending on your requirements, we can explore individual services or a connected digital
+        approach.
+      </p>
+    </div>
+
+    <div class="service-list">
+      @for (service of serviceCapabilities; track service.number) {
+        <article class="service-row">
+          <span class="service-number">
+            {{ service.number }}
+          </span>
+
+          <h3>{{ service.title }}</h3>
+
+          <p>{{ service.description }}</p>
+
+          <span class="service-arrow">↗</span>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="industries-cta section-padding">
+    <div class="cta-inner">
+      <span class="eyebrow"> YOUR BUSINESS. YOUR NEXT STEP. </span>
+
+      <h2>
+        Let's find the right<br />
+        <span>digital direction.</span>
+      </h2>
+
+      <p>
+        Tell us about your business and what you want to achieve. We'll start with a conversation
+        about your goals and the services that may suit your requirements.
+      </p>
+
+      <a routerLink="/contact" class="gold-button">
+        Start a Conversation
+        <span>↗</span>
+      </a>
+    </div>
+  </section>
+</section>

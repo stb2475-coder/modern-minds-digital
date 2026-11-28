@@ -1,0 +1,217 @@
+<section class="consultation-page">
+  <!-- HERO -->
+  <section class="consultation-hero">
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">LET'S TALK BUSINESS</span>
+
+      <h1>
+        Your Next Move<br />
+        Starts With <span>A Conversation.</span>
+      </h1>
+
+      <p>
+        Tell us about your business, your goals and the challenges you're looking to solve. Let's
+        explore the right digital direction together.
+      </p>
+
+      <a routerLink="/services" class="outline-link">
+        Explore Our Services
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>YOUR GOALS</span>
+      <span class="hero-line"></span>
+      <span>OUR STRATEGY</span>
+      <span class="hero-line"></span>
+      <span>SHARED PROGRESS</span>
+    </div>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="consultation-content section-padding">
+    <div class="consultation-intro">
+      <div class="section-label">
+        <span></span>
+        BOOK A CONSULTATION
+      </div>
+
+      <h2>
+        Let's understand<br />
+        <span>what you need.</span>
+      </h2>
+
+      <p>
+        Share a few details about your project. This helps us understand your requirements and
+        prepare for a more meaningful conversation.
+      </p>
+
+      <div class="consultation-note">
+        <span class="note-icon">✦</span>
+        <div>
+          <h3>A conversation focused on you</h3>
+          <p>
+            We'll start by learning about your business, priorities and what you want to achieve.
+          </p>
+        </div>
+      </div>
+
+      <div class="consultation-note">
+        <span class="note-icon">◎</span>
+        <div>
+          <h3>Explore the right direction</h3>
+          <p>Discuss relevant services and possible next steps based on your requirements.</p>
+        </div>
+      </div>
+
+      <div class="consultation-note">
+        <span class="note-icon">↗</span>
+        <div>
+          <h3>Clear project expectations</h3>
+          <p>Share your priorities so the project scope can be discussed clearly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="consultation-form-card">
+      @if (!isSubmitted) {
+        <div class="form-heading">
+          <span class="form-step">YOUR PROJECT ENQUIRY</span>
+          <h2>Tell us about your project.</h2>
+          <p>Fields marked with * are required.</p>
+        </div>
+
+        <form [formGroup]="consultationForm" (ngSubmit)="submitEnquiry()" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="consult-name">Your Name *</label>
+              <input
+                id="consult-name"
+                type="text"
+                formControlName="name"
+                placeholder="Enter your name"
+              />
+
+              @if (
+                consultationForm.controls.name.touched && consultationForm.controls.name.invalid
+              ) {
+                <small>Please enter at least 2 characters.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="consult-email">Email Address *</label>
+              <input
+                id="consult-email"
+                type="email"
+                formControlName="email"
+                placeholder="you@example.com"
+              />
+
+              @if (
+                consultationForm.controls.email.touched && consultationForm.controls.email.invalid
+              ) {
+                <small>Please enter a valid email address.</small>
+              }
+            </div>
+
+            <div class="form-group full-width">
+              <label for="consult-company">Company / Business</label>
+              <input
+                id="consult-company"
+                type="text"
+                formControlName="company"
+                placeholder="Your company name"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="consult-service">What service are you interested in? *</label>
+              <select id="consult-service" formControlName="service">
+                <option value="" disabled>Select a service</option>
+
+                @for (service of services; track service) {
+                  <option [value]="service">
+                    {{ service }}
+                  </option>
+                }
+              </select>
+
+              @if (
+                consultationForm.controls.service.touched &&
+                consultationForm.controls.service.invalid
+              ) {
+                <small>Please select a service.</small>
+              }
+            </div>
+
+            <div class="form-group full-width">
+              <label for="consult-message"> Tell us about your goals * </label>
+
+              <textarea
+                id="consult-message"
+                rows="5"
+                formControlName="message"
+                placeholder="What are you looking to achieve? Tell us about your project..."
+              ></textarea>
+
+              @if (
+                consultationForm.controls.message.touched &&
+                consultationForm.controls.message.invalid
+              ) {
+                <small>Please enter at least 20 characters.</small>
+              }
+            </div>
+          </div>
+
+          <button type="submit" class="submit-button">
+            Send Consultation Enquiry
+            <span>↗</span>
+          </button>
+
+          <p class="form-disclaimer">
+            This form is currently a demonstration and does not send your information to a server.
+          </p>
+        </form>
+      } @else {
+        <div class="success-state">
+          <div class="success-icon">✓</div>
+
+          <span class="form-step">DEMO SUBMISSION COMPLETE</span>
+
+          <h2>Thank you for sharing your project.</h2>
+
+          <p>
+            Your form passed the validation demo. No enquiry has been sent or saved yet. Backend
+            integration is required before this form can receive real submissions.
+          </p>
+
+          <button type="button" class="submit-button" (click)="resetForm()">
+            Submit Another Enquiry
+            <span>↗</span>
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="consultation-footer section-padding">
+    <span class="eyebrow">MODERN MINDS DIGITAL</span>
+
+    <h2>
+      Think Modern.<br />
+      <span>Grow Digital.</span>
+    </h2>
+
+    <p>Thoughtful digital solutions for businesses looking to move forward.</p>
+
+    <a routerLink="/contact" class="gold-button">
+      Contact Us
+      <span>↗</span>
+    </a>
+  </section>
+</section>

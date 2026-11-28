@@ -1,0 +1,224 @@
+<!-- HERO -->
+<section class="story-hero">
+  <div class="hero-content">
+    <span class="eyebrow">THE STORY BEHIND THE BRAND</span>
+
+    <h1>
+      A Modern Way
+      <span>To Think Digital.</span>
+    </h1>
+
+    <p>
+      Modern Minds Digital is built around a simple belief: meaningful digital growth begins with
+      thoughtful ideas, clear strategy and purposeful execution.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact" class="primary-btn"> Start a Conversation <span>↗</span> </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore What We Do </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="story-art">
+      <div class="art-frame">
+        <span class="art-label">MODERN MINDS DIGITAL</span>
+
+        <div class="art-symbol">M<span>.</span></div>
+
+        <div class="art-message">
+          <span>THINK MODERN.</span>
+          <h2>Grow Digital.</h2>
+          <p>Ideas become direction. Direction becomes progress.</p>
+        </div>
+
+        <div class="art-footer">
+          <span>STRATEGY</span>
+          <span>CREATIVITY</span>
+          <span>GROWTH</span>
+        </div>
+      </div>
+
+      <div class="floating-word word-one">THINK</div>
+      <div class="floating-word word-two">CREATE</div>
+      <div class="floating-word word-three">GROW</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND INTRODUCTION -->
+<section class="story-intro section-padding">
+  <div class="intro-heading">
+    <span class="eyebrow">WHO WE ARE</span>
+
+    <h2>
+      We Believe in
+      <span>Thinking Differently.</span>
+    </h2>
+  </div>
+
+  <div class="intro-content">
+    <p>
+      Modern Minds Digital is a digital services brand focused on helping ambitious businesses
+      strengthen their online presence and explore new opportunities through technology and
+      marketing.
+    </p>
+
+    <p>
+      Our approach brings website development, search visibility, paid advertising and digital
+      communication together under one broader vision: helping businesses move forward in an
+      increasingly connected world.
+    </p>
+
+    <p>
+      We believe that good digital work should have a purpose. It should begin with understanding,
+      be guided by strategy and continue through thoughtful improvement.
+    </p>
+  </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="mission-section section-padding">
+  <div class="mission-card">
+    <span class="eyebrow">OUR MISSION</span>
+
+    <div class="mission-symbol">◎</div>
+
+    <h2>
+      Make Digital
+      <span>Work Meaningfully.</span>
+    </h2>
+
+    <p>
+      Our mission is to help businesses build stronger digital foundations through thoughtful
+      website experiences, practical marketing strategies and connected digital solutions.
+    </p>
+  </div>
+
+  <div class="vision-card">
+    <span class="eyebrow">OUR VISION</span>
+
+    <div class="vision-symbol">✦</div>
+
+    <h2>
+      Think Beyond
+      <span>What Exists Today.</span>
+    </h2>
+
+    <p>
+      Our vision is to build a trusted digital services brand that approaches business challenges
+      with creativity, adaptability and a forward-thinking mindset.
+    </p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHAT DEFINES US</span>
+
+    <h2>
+      The Values Behind
+      <span>Our Thinking.</span>
+    </h2>
+
+    <p>
+      These principles shape the way we approach digital projects and the relationships we aim to
+      build.
+    </p>
+  </div>
+
+  <div class="values-grid">
+    @for (value of values; track value.number) {
+      <article class="value-card">
+        <div class="value-top">
+          <span>{{ value.number }}</span>
+          <span class="value-icon">{{ value.icon }}</span>
+        </div>
+
+        <h3>{{ value.title }}</h3>
+
+        <p>{{ value.description }}</p>
+
+        <span class="value-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- OUR CAPABILITIES -->
+<section class="capabilities-section section-padding">
+  <div class="capabilities-heading">
+    <span class="eyebrow">WHAT WE BRING TOGETHER</span>
+
+    <h2>
+      Different Capabilities.
+      <span>One Digital Direction.</span>
+    </h2>
+
+    <p>
+      Businesses often need more than one digital solution. We bring complementary services together
+      to support different stages of their digital journey.
+    </p>
+
+    <a routerLink="/services" class="text-link"> Explore All Services <span>↗</span> </a>
+  </div>
+
+  <div class="capabilities-list">
+    @for (capability of capabilities; track capability.number) {
+      <article class="capability-item">
+        <span class="capability-number">{{ capability.number }}</span>
+
+        <div>
+          <h3>{{ capability.title }}</h3>
+          <p>{{ capability.description }}</p>
+        </div>
+
+        <span class="capability-arrow">↗</span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- OUR THINKING -->
+<section class="thinking-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">HOW OUR THINKING TAKES SHAPE</span>
+
+    <h2>
+      A Mindset Built
+      <span>For What's Next.</span>
+    </h2>
+  </div>
+
+  <div class="thinking-grid">
+    @for (step of journey; track step.number) {
+      <article class="thinking-card">
+        <span class="thinking-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BRAND STATEMENT -->
+<section class="brand-statement">
+  <div class="statement-content">
+    <span class="eyebrow">OUR BELIEF</span>
+
+    <h2>
+      The Future Belongs
+      <span>To Those Who Think Forward.</span>
+    </h2>
+
+    <p>Stay curious. Think strategically. Create with purpose. Keep moving forward.</p>
+
+    <a routerLink="/contact" class="primary-btn">
+      Let's Build Something Meaningful <span>↗</span>
+    </a>
+  </div>
+</section>

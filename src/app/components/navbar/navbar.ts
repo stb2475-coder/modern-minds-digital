@@ -12,34 +12,42 @@ export class Navbar {
   menuOpen = false;
   activeDropdown: string | null = null;
 
-  // Open dropdown on desktop hover
-  openDropdown(name: string): void {
-    this.activeDropdown = name;
+  // Hover is enabled only on desktop.
+  private isDesktop(): boolean {
+    return window.matchMedia('(min-width: 901px)').matches;
   }
 
-  // Toggle dropdown using its arrow button
+  openDropdown(name: string): void {
+    if (this.isDesktop()) {
+      this.activeDropdown = name;
+    }
+  }
+
+  // Arrow button works on both desktop and mobile.
   toggleDropdown(name: string): void {
     this.activeDropdown = this.activeDropdown === name ? null : name;
   }
 
-  // Close dropdown when mouse leaves its area
+  // Mouse leaving closes dropdown only on desktop.
   closeDropdown(): void {
-    this.activeDropdown = null;
+    if (this.isDesktop()) {
+      this.activeDropdown = null;
+    }
   }
 
-  // Mobile navigation menu
+  // Open or close the mobile navigation.
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     this.activeDropdown = null;
   }
 
-  // Close everything after navigation
+  // Close everything after navigation.
   closeMenu(): void {
     this.menuOpen = false;
     this.activeDropdown = null;
   }
 
-  // Close menu when clicking outside navbar
+  // Close when clicking outside the navbar.
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -49,7 +57,7 @@ export class Navbar {
     }
   }
 
-  // Close menu using Escape key
+  // Close when pressing Escape.
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
     this.closeMenu();

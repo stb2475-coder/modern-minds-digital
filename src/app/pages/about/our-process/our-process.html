@@ -1,0 +1,169 @@
+<section class="process-page">
+  <!-- HERO -->
+  <section class="process-hero">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow"> OUR APPROACH </span>
+
+      <h1>
+        A Clear Path<br />
+        To <span>Digital Growth.</span>
+      </h1>
+
+      <p>
+        Great results begin with a thoughtful process. We bring strategy, creativity and execution
+        together to help your business move forward with purpose.
+      </p>
+
+      <a routerLink="/contact" class="gold-button">
+        Start Your Project
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>DISCOVER</span>
+      <span class="hero-line"></span>
+      <span>STRATEGIZE</span>
+      <span class="hero-line"></span>
+      <span>EXECUTE</span>
+      <span class="hero-line"></span>
+      <span>OPTIMIZE</span>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="process-intro section-padding">
+    <div class="section-label">
+      <span></span>
+      HOW WE WORK
+    </div>
+
+    <div class="intro-grid">
+      <h2>
+        Thoughtful work.<br />
+        <span>Meaningful progress.</span>
+      </h2>
+
+      <div class="intro-copy">
+        <p>
+          We believe digital projects should feel organized, collaborative and focused on your
+          business goals.
+        </p>
+
+        <p>
+          Our approach gives each project a clear direction, from understanding your needs to
+          delivering the agreed work and identifying future opportunities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR STEPS -->
+  <section class="process-steps section-padding">
+    <div class="section-heading">
+      <div class="section-label">
+        <span></span>
+        OUR FOUR-STEP PROCESS
+      </div>
+
+      <h2>
+        From first conversation<br />
+        to <span>forward momentum.</span>
+      </h2>
+
+      <p>
+        A practical framework designed to keep your project focused, transparent and moving in the
+        right direction.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      @for (step of steps; track step.number) {
+        <article class="step-card">
+          <div class="step-card-top">
+            <span class="step-number">{{ step.number }}</span>
+            <span class="step-symbol">↗</span>
+          </div>
+
+          <h3>{{ step.title }}</h3>
+
+          <p class="step-description">
+            {{ step.description }}
+          </p>
+
+          <div class="step-divider"></div>
+
+          <ul>
+            @for (detail of step.details; track detail) {
+              <li>
+                <span class="check-mark">✓</span>
+                {{ detail }}
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- PROCESS PRINCIPLES -->
+  <section class="process-principles section-padding">
+    <div class="principles-heading">
+      <div class="section-label">
+        <span></span>
+        WHAT GUIDES US
+      </div>
+
+      <h2>
+        More than a process.<br />
+        <span>A way of working.</span>
+      </h2>
+
+      <p>
+        The way we work matters just as much as the work itself. These principles guide our
+        collaboration.
+      </p>
+    </div>
+
+    <div class="principles-list">
+      @for (principle of principles; track principle.number) {
+        <article class="principle-row">
+          <span class="principle-number">
+            {{ principle.number }}
+          </span>
+
+          <h3>{{ principle.title }}</h3>
+
+          <p>{{ principle.description }}</p>
+
+          <span class="principle-arrow">↗</span>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="process-cta section-padding">
+    <div class="cta-inner">
+      <span class="eyebrow">LET'S MOVE FORWARD</span>
+
+      <h2>
+        Your next chapter<br />
+        starts <span>with a conversation.</span>
+      </h2>
+
+      <p>
+        Tell us about your business, your goals and what you would like to achieve. Let's explore
+        the right direction together.
+      </p>
+
+      <a routerLink="/contact" class="gold-button">
+        Talk About Your Project
+        <span>↗</span>
+      </a>
+    </div>
+  </section>
+</section>

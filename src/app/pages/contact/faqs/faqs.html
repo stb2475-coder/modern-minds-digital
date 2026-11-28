@@ -1,0 +1,121 @@
+<section class="faq-hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">
+      <span class="eyebrow-line"></span>
+      WE'RE HERE TO HELP
+    </span>
+
+    <h1>
+      Frequently Asked
+      <span>Questions.</span>
+    </h1>
+
+    <p>
+      Find answers to common questions about our services, projects, pricing and how we work with
+      businesses.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact/consultation" class="primary-btn">
+        Start a Conversation
+        <span>↗</span>
+      </a>
+
+      <a routerLink="/contact/information" class="secondary-btn"> Contact Information </a>
+    </div>
+  </div>
+
+  <div class="hero-decoration">
+    <span>Q</span>
+    <span class="decoration-dot"></span>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="section-heading">
+    <span class="section-label">NEED CLARITY?</span>
+
+    <h2>
+      Everything you need to
+      <span>know.</span>
+    </h2>
+
+    <p>
+      Explore answers to the questions businesses commonly ask before starting a digital project.
+    </p>
+  </div>
+
+  <div class="faq-layout">
+    <aside class="faq-sidebar">
+      <div class="sidebar-card">
+        <span class="sidebar-number">01 — 06</span>
+
+        <h3>Clear answers.<br />Better decisions.</h3>
+
+        <p>Understanding the process is the first step towards building something meaningful.</p>
+
+        <div class="sidebar-line"></div>
+
+        <span class="sidebar-caption">MODERN MINDS DIGITAL</span>
+      </div>
+    </aside>
+
+    <div class="faq-list">
+      @for (faq of faqs; track $index; let i = $index) {
+        <article class="faq-item" [class.active]="activeIndex === i">
+          <button
+            class="faq-question"
+            type="button"
+            (click)="toggleFaq(i)"
+            [attr.aria-expanded]="activeIndex === i"
+            [attr.aria-controls]="'faq-answer-' + i"
+          >
+            <span class="question-content">
+              <span class="question-category">{{ faq.category }}</span>
+              <span class="question-title">{{ faq.question }}</span>
+            </span>
+
+            <span class="faq-icon">
+              {{ activeIndex === i ? '−' : '+' }}
+            </span>
+          </button>
+
+          @if (activeIndex === i) {
+            <div class="faq-answer" [id]="'faq-answer-' + i">
+              <p>{{ faq.answer }}</p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="faq-cta">
+  <div class="cta-content">
+    <span class="section-label">STILL HAVE QUESTIONS?</span>
+
+    <h2>
+      Let's talk about
+      <span>your next move.</span>
+    </h2>
+
+    <p>
+      Tell us what you're looking to achieve. Let's explore how we can help your business move
+      forward.
+    </p>
+
+    <div class="cta-actions">
+      <a routerLink="/contact/consultation" class="primary-btn">
+        Request a Consultation
+        <span>↗</span>
+      </a>
+
+      <a routerLink="/contact" class="text-link"> Back to Contact </a>
+    </div>
+  </div>
+
+  <div class="cta-decoration">M.</div>
+</section>

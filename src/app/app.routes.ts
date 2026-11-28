@@ -1,15 +1,12 @@
 import { Routes } from '@angular/router';
 
-// Main page imports
 import { Home } from './pages/home/home';
-import { Contact } from './pages/contact/contact';
 import { About } from './pages/about/about';
 import { Services } from './pages/services/services';
+import { Contact } from './pages/contact/contact';
+import { PagePlaceholder } from './pages/page-placeholder/page-placeholder';
 
-// About page imports
-import { WhyChooseUsPage } from './pages/about/why-choose-us/why-choose-us';
-
-// Individual service page imports
+// Service pages
 import { WebDevelopment } from './pages/services/web-development/web-development';
 import { Seo } from './pages/services/seo/seo';
 import { GoogleAds } from './pages/services/google-ads/google-ads';
@@ -17,136 +14,109 @@ import { SocialMedia } from './pages/services/social-media/social-media';
 import { EmailMarketing } from './pages/services/email-marketing/email-marketing';
 import { LeadGeneration } from './pages/services/lead-generation/lead-generation';
 
-import { PagePlaceholder } from './pages/page-placeholder/page-placeholder';
+// About pages
+import { OurStory } from './pages/about/our-story/our-story';
+import { WhyChooseUsPage } from './pages/about/why-choose-us/why-choose-us';
+import { OurProcess } from './pages/about/our-process/our-process';
+import { Industries } from './pages/about/industries/industries';
+
+// Contact pages
+import { Consultation } from './pages/contact/consultation/consultation';
+import { ContactInformation } from './pages/contact/contact-information/contact-information';
+import { Faqs } from './pages/contact/faqs/faqs';
+
+// Legal pages
+import { PrivacyPolicy } from './pages/legal/privacy-policy/privacy-policy';
+import { Terms } from './pages/legal/terms/terms';
 
 export const routes: Routes = [
-  // HOME
+  // Home
   {
     path: '',
     component: Home,
   },
 
-  // SERVICES OVERVIEW
+  // About
+  {
+    path: 'about',
+    component: About,
+  },
+  {
+    path: 'about/our-story',
+    component: OurStory,
+  },
+  {
+    path: 'about/why-choose-us',
+    component: WhyChooseUsPage,
+  },
+  {
+    path: 'about/our-process',
+    component: OurProcess,
+  },
+  {
+    path: 'about/industries',
+    component: Industries,
+  },
+
+  // Services
   {
     path: 'services',
     component: Services,
   },
-
-  // WEBSITE DESIGN & DEVELOPMENT
   {
     path: 'services/web-development',
     component: WebDevelopment,
   },
-
-  // SEO
   {
     path: 'services/seo',
     component: Seo,
   },
-
-  // GOOGLE ADS & PPC
   {
     path: 'services/google-ads',
     component: GoogleAds,
   },
-
-  // SOCIAL MEDIA MARKETING
   {
     path: 'services/social-media',
     component: SocialMedia,
   },
-
-  // EMAIL MARKETING
   {
     path: 'services/email-marketing',
     component: EmailMarketing,
   },
-
-  // LEAD GENERATION & MARKETING AUTOMATION
   {
     path: 'services/lead-generation',
     component: LeadGeneration,
   },
 
-  // ABOUT
-  {
-    path: 'about',
-    component: About,
-  },
-
-  // WHY CHOOSE US
-  {
-    path: 'about/why-choose-us',
-    component: WhyChooseUsPage,
-  },
-
-  // OUR STORY
-  {
-    path: 'about/our-story',
-    component: PagePlaceholder,
-    data: {
-      title: 'Our Story',
-      description: 'Discover the thinking behind Modern Minds Digital.',
-    },
-  },
-
-  // OUR PROCESS
-  {
-    path: 'about/our-process',
-    component: PagePlaceholder,
-    data: {
-      title: 'Our Process',
-      description: 'Discover how we approach digital projects.',
-    },
-  },
-
-  // INDUSTRIES
-  {
-    path: 'about/industries',
-    component: PagePlaceholder,
-    data: {
-      title: 'Industries We Serve',
-      description: 'Explore the types of businesses we aim to support.',
-    },
-  },
-
-  // CONTACT
+  // Contact
   {
     path: 'contact',
     component: Contact,
   },
-
-  // CONSULTATION
   {
     path: 'contact/consultation',
-    component: PagePlaceholder,
-    data: {
-      title: 'Book a Consultation',
-      description: "Let's discuss your business goals and requirements.",
-    },
+    component: Consultation,
   },
-
-  // CONTACT INFORMATION
   {
     path: 'contact/information',
-    component: PagePlaceholder,
-    data: {
-      title: 'Contact Information',
-      description: 'Find out how to get in touch with Modern Minds Digital.',
-    },
+    component: ContactInformation,
   },
-
-  // FAQ
   {
     path: 'contact/faqs',
-    component: PagePlaceholder,
-    data: {
-      title: 'Frequently Asked Questions',
-      description: 'Find answers to common questions about our services.',
-    },
+    component: Faqs,
   },
 
-  // UNKNOWN URL
+  // Legal
+  {
+    path: 'privacy-policy',
+    component: PrivacyPolicy,
+  },
+  {
+    path: 'terms',
+    component: Terms,
+  },
+
+  // Unknown routes
   {
     path: '**',
     redirectTo: '',

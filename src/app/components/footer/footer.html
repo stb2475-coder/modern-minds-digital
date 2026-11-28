@@ -1,9 +1,9 @@
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-main">
-      <!-- Brand information -->
+      <!-- BRAND SECTION -->
       <div class="footer-brand">
-        <a href="#home" class="footer-logo">
+        <a href="/" class="footer-logo">
           <span class="logo-symbol">M</span>
 
           <span class="logo-text">
@@ -17,60 +17,89 @@
           to help ambitious businesses build a stronger online presence.
         </p>
 
+        <!-- SOCIAL MEDIA -->
         <div class="footer-socials">
           <a href="#contact" aria-label="LinkedIn">in</a>
+
           <a href="#contact" aria-label="Instagram">ig</a>
+
           <a href="#contact" aria-label="Facebook">f</a>
         </div>
       </div>
 
-      <!-- Quick navigation -->
+      <!-- EXPLORE SECTION -->
       <div class="footer-column">
         <h3>Explore</h3>
 
         <ul>
-          @for (item of quickLinks; track item.name) {
-            <li>
-              <a [href]="item.link">{{ item.name }}</a>
-            </li>
-          }
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/about/our-process">Our Process</a></li>
+          <li><a href="/about/industries">Industries</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
 
-      <!-- Agency offerings -->
+      <!-- SERVICES SECTION -->
       <div class="footer-column">
         <h3>Our Expertise</h3>
 
         <ul>
-          @for (offering of offerings; track offering) {
-            <li>
-              <a href="#services">{{ offering }}</a>
-            </li>
-          }
+          <li>
+            <a href="/services/web-development"> Website Design & Development </a>
+          </li>
+
+          <li>
+            <a href="/services/seo"> Search Engine Optimization </a>
+          </li>
+
+          <li>
+            <a href="/services/google-ads"> Paid Advertising </a>
+          </li>
+
+          <li>
+            <a href="/services/social-media"> Social Media Growth </a>
+          </li>
+
+          <li>
+            <a href="/services/email-marketing"> Email Campaign Management </a>
+          </li>
+
+          <li>
+            <a href="/services/lead-generation"> Lead Acquisition Systems </a>
+          </li>
         </ul>
       </div>
 
-      <!-- Contact information -->
+      <!-- CTA SECTION -->
       <div class="footer-column footer-contact">
         <h3>Let's Connect</h3>
 
         <p>Have a project in mind? Let's start a conversation.</p>
 
-        <a href="#contact" class="footer-contact-link"> Start Your Project ↗ </a>
+        <a href="/contact/consultation" class="footer-contact-link"> Start Your Project ↗ </a>
 
-        <span class="footer-location"> Working With Businesses Worldwide </span>
+        <div class="footer-location">
+          <span class="location-dot"></span>
+          Working With Businesses Worldwide
+        </div>
       </div>
     </div>
 
+    <!-- FOOTER BOTTOM -->
     <div class="footer-bottom">
-      <p>© {{ currentYear }} Modern Minds Digital. All Rights Reserved.</p>
-
-      <div class="footer-legal">
-        <a href="#privacy-policy">Privacy Policy</a>
-        <a href="#terms">Terms & Conditions</a>
+      <div class="footer-bottom-left">
+        <p>© {{ currentYear }} Modern Minds Digital. All Rights Reserved.</p>
       </div>
 
-      <span class="footer-tagline"> THINK MODERN. GROW DIGITAL. </span>
+      <!-- LEGAL LINKS -->
+      <div class="footer-legal">
+        <a href="/privacy-policy">Privacy Policy</a>
+
+        <a href="/terms">Terms & Conditions</a>
+      </div>
+
+      <div class="footer-tagline">THINK MODERN. GROW DIGITAL.</div>
     </div>
   </div>
 </footer>

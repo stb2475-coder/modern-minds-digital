@@ -16,6 +16,7 @@
   padding-bottom: 65px;
 }
 
+// BRAND
 .footer-logo {
   display: inline-flex;
   align-items: center;
@@ -60,6 +61,7 @@
   line-height: 1.9;
 }
 
+// SOCIAL MEDIA
 .footer-socials {
   display: flex;
   gap: 12px;
@@ -86,6 +88,7 @@
   }
 }
 
+// FOOTER COLUMNS
 .footer-column h3 {
   margin-bottom: 25px;
   color: #c9a96e;
@@ -112,6 +115,7 @@
   }
 }
 
+// CONTACT
 .footer-contact > p {
   color: #999;
   font-size: 13px;
@@ -127,16 +131,34 @@
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .footer-location {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   margin-top: 25px;
   color: #777;
   font-size: 10px;
   letter-spacing: 1px;
+  line-height: 1.7;
 }
 
+.location-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9a96e;
+  box-shadow: 0 0 10px rgba(201, 169, 110, 0.5);
+}
+
+// FOOTER BOTTOM
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -149,17 +171,21 @@
   p {
     color: #777;
     font-size: 11px;
+    line-height: 1.7;
   }
 }
 
+// LEGAL LINKS
 .footer-legal {
   display: flex;
+  align-items: center;
   gap: 22px;
 
   a {
     color: #888;
     font-size: 11px;
     text-decoration: none;
+    transition: color 0.3s ease;
 
     &:hover {
       color: #c9a96e;
@@ -167,6 +193,7 @@
   }
 }
 
+// TAGLINE
 .footer-tagline {
   color: #c9a96e;
   font-size: 9px;
@@ -174,13 +201,19 @@
   letter-spacing: 2px;
 }
 
+// TABLET
 @media (max-width: 1100px) {
   .footer-main {
     grid-template-columns: repeat(2, 1fr);
     gap: 45px;
   }
+
+  .footer-bottom {
+    justify-content: space-between;
+  }
 }
 
+// MOBILE
 @media (max-width: 650px) {
   .site-footer {
     padding: 70px 6% 25px;
@@ -194,9 +227,15 @@
   .footer-bottom {
     align-items: flex-start;
     flex-direction: column;
+    gap: 18px;
   }
 
   .footer-legal {
     flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .footer-tagline {
+    font-size: 9px;
   }
 }

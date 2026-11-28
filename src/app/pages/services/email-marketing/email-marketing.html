@@ -1,1 +1,276 @@
-<p>email-marketing works!</p>
+<section class="email-hero">
+  <div class="hero-content">
+    <span class="eyebrow">EMAIL MARKETING</span>
+
+    <h1>
+      Build Relationships.
+      <span>Grow Through Email.</span>
+    </h1>
+
+    <p>
+      Connect with your audience through thoughtful email campaigns. We help businesses plan, create
+      and manage meaningful email communication that supports long-term customer relationships.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/contact/consultation" class="primary-btn">
+        Discuss Your Project <span>↗</span>
+      </a>
+
+      <a routerLink="/services" class="secondary-btn"> Explore Our Services </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="email-window">
+      <div class="window-header">
+        <span>MODERN MINDS DIGITAL</span>
+        <div class="window-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="email-toolbar">
+        <span>New Campaign</span>
+        <span class="draft-label">EMAIL PREVIEW</span>
+      </div>
+
+      <div class="email-preview">
+        <div class="email-brand">MODERN<span>.</span></div>
+
+        <div class="email-banner">
+          <span>THINK MODERN. GROW DIGITAL.</span>
+
+          <h3>Make Every Email Count.</h3>
+
+          <p>
+            Meaningful communication starts with understanding your audience and delivering relevant
+            content.
+          </p>
+
+          <span class="email-cta">DISCOVER MORE</span>
+        </div>
+
+        <div class="email-message">
+          <strong>Hello there,</strong>
+
+          <p>
+            Build stronger customer relationships with thoughtful communication, useful updates and
+            relevant messages.
+          </p>
+        </div>
+
+        <div class="email-signature">
+          Modern Minds Digital
+          <small>Digital Strategy & Marketing</small>
+        </div>
+      </div>
+
+      <div class="email-footer">
+        <span>CAMPAIGN PREVIEW</span>
+        <span>01 / 04</span>
+      </div>
+    </div>
+
+    <div class="floating-email">
+      <span>✉</span>
+      <div>
+        <strong>Email Campaigns</strong>
+        <small>Thoughtful. Relevant. Consistent.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="email-intro section-padding">
+  <div class="section-heading">
+    <span class="eyebrow">THE POWER OF EMAIL</span>
+
+    <h2>
+      Communication That
+      <span>Builds Connections.</span>
+    </h2>
+  </div>
+
+  <div class="intro-content">
+    <p>
+      Email marketing gives businesses a direct way to communicate with people who have chosen to
+      hear from them.
+    </p>
+
+    <p>
+      From welcome messages and newsletters to promotional campaigns and automated customer
+      journeys, every email should have a clear purpose and provide relevant value.
+    </p>
+
+    <p>
+      Our approach focuses on thoughtful planning, consistent communication and continuous
+      improvement.
+    </p>
+  </div>
+</section>
+
+<!-- EMAIL MARKETING SERVICES -->
+<section class="email-services section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">WHAT WE DO</span>
+
+    <h2>
+      Email Marketing
+      <span>Services.</span>
+    </h2>
+
+    <p>
+      Structured email marketing support to help your business communicate more effectively with its
+      audience.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.number) {
+      <article class="service-card">
+        <div class="service-top">
+          <span>{{ service.number }}</span>
+          <span class="service-icon">{{ service.icon }}</span>
+        </div>
+
+        <h3>{{ service.title }}</h3>
+
+        <p>{{ service.description }}</p>
+
+        <span class="service-line"></span>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CAMPAIGN TYPES -->
+<section class="campaign-section section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">CAMPAIGN POSSIBILITIES</span>
+
+    <h2>
+      The Right Message.
+      <span>The Right Moment.</span>
+    </h2>
+
+    <p>
+      Different business goals require different types of email communication. We help plan
+      campaigns around your objectives.
+    </p>
+  </div>
+
+  <div class="campaign-grid">
+    @for (campaign of campaignTypes; track campaign.number) {
+      <article class="campaign-card">
+        <span class="campaign-number">{{ campaign.number }}</span>
+
+        <span class="campaign-icon">✉</span>
+
+        <span class="campaign-arrow">↗</span>
+
+        <h3>{{ campaign.title }}</h3>
+
+        <p>{{ campaign.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="email-benefits section-padding">
+  <div class="benefits-content">
+    <span class="eyebrow">WHY EMAIL MARKETING</span>
+
+    <h2>
+      Turn Communication
+      <span>Into Opportunity.</span>
+    </h2>
+
+    <p>
+      A well-planned email strategy can help your business maintain meaningful communication with
+      its audience and support customer engagement.
+    </p>
+
+    <ul>
+      @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          {{ benefit }}
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/contact/consultation" class="primary-btn">
+      Start a Conversation <span>↗</span>
+    </a>
+  </div>
+
+  <div class="benefits-visual">
+    <div class="email-orbit orbit-one"></div>
+    <div class="email-orbit orbit-two"></div>
+    <div class="email-orbit orbit-three"></div>
+
+    <div class="email-center">
+      <span>✉</span>
+      <small>EMAIL</small>
+    </div>
+
+    <div class="email-node node-one">01</div>
+    <div class="email-node node-two">02</div>
+    <div class="email-node node-three">03</div>
+  </div>
+</section>
+
+<!-- OUR PROCESS -->
+<section class="email-process section-padding">
+  <div class="section-heading centered">
+    <span class="eyebrow">HOW WE WORK</span>
+
+    <h2>
+      From Planning
+      <span>To Performance.</span>
+    </h2>
+
+    <p>
+      A clear process helps keep your email campaigns organized, consistent and aligned with your
+      business objectives.
+    </p>
+  </div>
+
+  <div class="process-grid">
+    @for (step of process; track step.number) {
+      <article class="process-card">
+        <span class="process-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="email-cta">
+  <div class="cta-content">
+    <span class="eyebrow">LET'S CONNECT</span>
+
+    <h2>
+      Ready to Make Your
+      <span>Emails More Meaningful?</span>
+    </h2>
+
+    <p>
+      Let's discuss your business goals and explore an email marketing approach that supports your
+      audience and communication strategy.
+    </p>
+
+    <a routerLink="/contact/consultation" class="primary-btn">
+      Discuss Your Project <span>↗</span>
+    </a>
+  </div>
+</section>
