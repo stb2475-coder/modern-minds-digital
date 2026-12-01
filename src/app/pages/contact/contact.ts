@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
+import { finalize } from 'rxjs';
+
+import { ContactEnquiryService } from '../../core/services/contact-enquiry';
 
 @Component({
   selector: 'app-contact',
@@ -9,9 +14,16 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './contact.scss',
 })
 export class Contact {
+  private fb = inject(FormBuilder);
+
+  private contactEnquiryService = inject(ContactEnquiryService);
+
   contactForm: FormGroup;
 
-  submitted = false;
+  // Angular Signals
+  isSubmitting = signal(false);
+  isSuccess = signal(false);
+  submitError = signal('');
 
   services = [
     'Website Design & Development',
@@ -33,20 +45,14 @@ export class Contact {
     'Not Decided',
   ];
 
-  constructor(private fb: FormBuilder) {
+  constructor() {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
-
       email: ['', [Validators.required, Validators.email]],
-
       phone: ['', [Validators.required, Validators.minLength(7)]],
-
       company: [''],
-
       service: ['', Validators.required],
-
       budget: ['', Validators.required],
-
       message: ['', [Validators.required, Validators.minLength(20)]],
     });
   }
@@ -56,18 +62,56 @@ export class Contact {
   }
 
   onSubmit(): void {
-    this.submitted = true;
+    this.submitError.set('');
+    this.isSuccess.set(false);
+
+    if (this.isSubmitting()) {
+      return;
+    }
 
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       return;
     }
 
-    // Frontend demonstration only.
-    // We will connect the backend API in a later milestone.
+    this.isSubmitting.set(true);
 
-    console.log('Contact form data:', this.contactForm.value);
+    const formValue = this.contactForm.getRawValue();
 
-    this.submitted = true;
+    const enquiryData = {
+      name: String(formValue.name ?? '').trim(),
+      email: String(formValue.email ?? '').trim(),
+      phone: String(formValue.phone ?? '').trim(),
+      company: String(formValue.company ?? '').trim(),
+      service: String(formValue.service ?? '').trim(),
+      budget: String(formValue.budget ?? '').trim(),
+      message: String(formValue.message ?? '').trim(),
+    };
+
+    this.contactEnquiryService
+      .submitEnquiry(enquiryData)
+      .pipe(
+        finalize(() => {
+          this.isSubmitting.set(false);
+        }),
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.isSuccess.set(true);
+            this.contactForm.reset();
+          } else {
+            this.submitError.set('Unable to submit your enquiry. Please try again.');
+          }
+        },
+
+        error: (error) => {
+          console.error('Contact enquiry submission failed:', error);
+
+          this.submitError.set(
+            error.error?.message || 'Something went wrong. Please try again later.',
+          );
+        },
+      });
   }
 }

@@ -16,7 +16,7 @@ export class AgencyOfferings {
       description:
         'Build a powerful online presence with modern, responsive and user-friendly websites.',
       features: ['Custom Website Design', 'Business Websites', 'Landing Pages'],
-      link: '#web-development',
+      link: '/services/web-development',
     },
     {
       number: '02',
@@ -25,7 +25,7 @@ export class AgencyOfferings {
       description:
         'Improve your search visibility, attract relevant visitors and grow your organic traffic.',
       features: ['Technical SEO', 'On-Page SEO', 'Keyword Research'],
-      link: '#seo',
+      link: '/services/seo',
     },
     {
       number: '03',
@@ -34,7 +34,7 @@ export class AgencyOfferings {
       description:
         'Reach potential customers through strategic and optimized advertising campaigns.',
       features: ['Google Search Ads', 'Display Advertising', 'Campaign Optimization'],
-      link: '#google-ads',
+      link: '/services/google-ads',
     },
     {
       number: '04',
@@ -42,7 +42,7 @@ export class AgencyOfferings {
       title: 'Social Media Growth',
       description: 'Build brand awareness and meaningful relationships with your target audience.',
       features: ['Social Media Strategy', 'Content Planning', 'Social Advertising'],
-      link: '#social-media',
+      link: '/services/social-media',
     },
     {
       number: '05',
@@ -50,7 +50,7 @@ export class AgencyOfferings {
       title: 'Email Campaign Management',
       description: 'Connect with customers through personalized email campaigns and automation.',
       features: ['Email Campaigns', 'Customer Segmentation', 'Email Automation'],
-      link: '#email-marketing',
+      link: '/services/email-marketing',
     },
     {
       number: '06',
@@ -58,7 +58,7 @@ export class AgencyOfferings {
       title: 'Lead Acquisition Systems',
       description: 'Generate qualified business leads and create automated marketing workflows.',
       features: ['Lead Capture', 'CRM Integration', 'Marketing Automation'],
-      link: '#lead-generation',
+      link: '/services/lead-generation',
     },
   ];
 }

@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+
+import { filter } from 'rxjs';
 
 import { Navbar } from './components/navbar/navbar';
 import { Footer } from './components/footer/footer';
@@ -12,4 +15,17 @@ import { Chatbot } from './components/chatbot/chatbot';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  private router = inject(Router);
+
+  // Hide public website elements on every admin route.
+  isAdminRoute = signal(this.router.url.startsWith('/admin'));
+
+  constructor() {
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        this.isAdminRoute.set(event.urlAfterRedirects.startsWith('/admin'));
+      });
+  }
+}

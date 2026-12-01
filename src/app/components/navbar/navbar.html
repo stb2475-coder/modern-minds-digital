@@ -119,7 +119,7 @@
 
             <div class="mega-menu-footer">
               <span>Have a project in mind?</span>
-              <a routerLink="/contact" (click)="closeMenu()">Let's talk ↗</a>
+              <a routerLink="/contact/consultation" (click)="closeMenu()"> Let's talk ↗ </a>
             </div>
           </div>
         </div>
@@ -224,11 +224,21 @@
         </div>
       </div>
 
-      <!-- CTA BUTTON -->
-      <a routerLink="/contact" class="nav-cta" (click)="closeMenu()">
-        Start a Project
-        <span>↗</span>
-      </a>
+      <!-- NAVBAR ACTIONS -->
+      <div class="nav-actions">
+        <!-- REQUEST A QUOTE -->
+        <a routerLink="/contact/consultation" class="nav-cta" (click)="closeMenu()">
+          Request a Quote
+          <span>↗</span>
+        </a>
+
+        <!-- ADMIN LOGIN -->
+        <a routerLink="/admin/login" class="nav-login" (click)="closeMenu()">
+          <span class="login-icon">♙</span>
+          Login
+          <small class="admin-only-label">Admin Only Login</small>
+        </a>
+      </div>
     </div>
   </nav>
 

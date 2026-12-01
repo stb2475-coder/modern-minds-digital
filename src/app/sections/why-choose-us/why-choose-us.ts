@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-why-choose-us',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './why-choose-us.html',
   styleUrl: './why-choose-us.scss',
 })

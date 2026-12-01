@@ -1,10 +1,15 @@
-<app-navbar></app-navbar>
+<!-- PUBLIC NAVBAR -->
+@if (!isAdminRoute()) {
+  <app-navbar></app-navbar>
+}
 
+<!-- PAGE CONTENT -->
 <main>
   <router-outlet></router-outlet>
 </main>
 
-<app-footer></app-footer>
-
-<!-- GLOBAL WEBSITE CHATBOT -->
-<app-chatbot></app-chatbot>
+<!-- PUBLIC FOOTER AND SUPPORT POPUP -->
+@if (!isAdminRoute()) {
+  <app-footer></app-footer>
+  <app-chatbot></app-chatbot>
+}

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+
 import { SupportPopup } from '../../components/support-popup/support-popup';
 import { ProjectCta } from '../../sections/project-cta/project-cta';
 import { Industries } from '../../sections/industries/industries';
@@ -13,10 +14,4 @@ import { AgencyOfferings } from '../../sections/agency-offerings/agency-offering
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {
-  scrollToContact(): void {
-    document.getElementById('contact')?.scrollIntoView({
-      behavior: 'smooth',
-    });
-  }
-}
+export class Home {}

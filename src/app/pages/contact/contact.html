@@ -39,7 +39,6 @@
 
       <div class="information-item">
         <span class="information-number">01</span>
-
         <div>
           <h3>Tell us your vision</h3>
           <p>Share your project and business objectives.</p>
@@ -48,7 +47,6 @@
 
       <div class="information-item">
         <span class="information-number">02</span>
-
         <div>
           <h3>Explore possibilities</h3>
           <p>We'll understand your requirements and opportunities.</p>
@@ -57,7 +55,6 @@
 
       <div class="information-item">
         <span class="information-number">03</span>
-
         <div>
           <h3>Plan your next step</h3>
           <p>We'll discuss a suitable approach for your goals.</p>
@@ -66,7 +63,6 @@
 
       <div class="global-note">
         <span class="global-icon">✦</span>
-
         <div>
           <strong>Working Worldwide</strong>
           <p>Supporting ambitious businesses across the globe.</p>
@@ -78,11 +74,31 @@
     <div class="contact-form-wrapper">
       <div class="form-heading">
         <span class="section-label">START A CONVERSATION</span>
-
         <h2>Tell us about your project.</h2>
-
         <p>Fill in the details below and help us understand what you are looking to achieve.</p>
       </div>
+
+      <!-- SUCCESS MESSAGE -->
+      @if (isSuccess()) {
+        <div class="form-feedback success-feedback" role="status" aria-live="polite">
+          <span class="feedback-icon">✓</span>
+          <div>
+            <strong>Your enquiry has been received!</strong>
+            <p>
+              Thank you for contacting Modern Minds Digital. Your enquiry has been successfully
+              submitted.
+            </p>
+          </div>
+        </div>
+      }
+
+      <!-- ERROR MESSAGE -->
+      @if (submitError()) {
+        <div class="form-feedback error-feedback" role="alert" aria-live="assertive">
+          <strong>Unable to submit your enquiry</strong>
+          <p>{{ submitError() }}</p>
+        </div>
+      }
 
       <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
         <!-- NAME AND EMAIL -->
@@ -185,8 +201,7 @@
             rows="5"
             formControlName="message"
             placeholder="Tell us about your project, goals and expectations..."
-          >
-          </textarea>
+          ></textarea>
 
           @if (f['message'].touched && f['message'].invalid) {
             <small class="error-message"> Please enter at least 20 characters. </small>
@@ -194,24 +209,19 @@
         </div>
 
         <!-- SUBMIT -->
-        <button type="submit" class="submit-button">
-          Send Your Enquiry
-
-          <span>↗</span>
+        <button type="submit" class="submit-button" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="button-loading">
+              <span class="loading-spinner"></span>
+              Submitting Your Enquiry...
+            </span>
+          } @else {
+            <span>Send Your Enquiry</span>
+            <span>↗</span>
+          }
         </button>
 
         <p class="form-note">Fields marked with * are required.</p>
-
-        @if (submitted && contactForm.valid) {
-          <div class="demo-message" role="status">
-            <strong>Form validation successful!</strong>
-
-            <p>
-              This is a frontend demonstration. Your enquiry has not been sent or saved yet. Backend
-              integration is required to receive it.
-            </p>
-          </div>
-        }
       </form>
     </div>
   </div>

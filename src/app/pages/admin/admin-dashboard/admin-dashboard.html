@@ -1,0 +1,574 @@
+<div class="admin-dashboard">
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-symbol">M</div>
+
+      <div class="brand-text">
+        <strong>MODERN MINDS</strong>
+        <span>DIGITAL ADMIN</span>
+      </div>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar">
+        {{ admin?.full_name?.charAt(0) || 'A' }}
+      </div>
+
+      <div class="profile-details">
+        <strong>{{ admin?.full_name || 'Administrator' }}</strong>
+        <span>{{ admin?.role || 'admin' }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-navigation">
+      <span class="navigation-label">MAIN MENU</span>
+
+      <button
+        type="button"
+        class="sidebar-link"
+        [class.active]="activeSection === 'overview'"
+        (click)="selectSection('overview')"
+      >
+        <span class="sidebar-icon">⌂</span>
+        Overview
+      </button>
+
+      <span class="navigation-label">ENQUIRIES</span>
+
+      <!-- CONTACT -->
+      <button
+        type="button"
+        class="sidebar-link"
+        [class.active]="activeSection === 'contact-enquiries'"
+        (click)="selectSection('contact-enquiries')"
+      >
+        <span class="sidebar-icon">✉</span>
+        Contact Enquiries
+
+        <span class="sidebar-count">
+          {{ contactEnquiryCount() }}
+        </span>
+      </button>
+
+      <!-- CONSULTATION -->
+      <button
+        type="button"
+        class="sidebar-link"
+        [class.active]="activeSection === 'consultation-enquiries'"
+        (click)="selectSection('consultation-enquiries')"
+      >
+        <span class="sidebar-icon">▤</span>
+        Consultation Enquiries
+
+        <span class="sidebar-count">
+          {{ consultationEnquiryCount() }}
+        </span>
+      </button>
+
+      <!-- SUPPORT -->
+      <button
+        type="button"
+        class="sidebar-link"
+        [class.active]="activeSection === 'support-enquiries'"
+        (click)="selectSection('support-enquiries')"
+      >
+        <span class="sidebar-icon">◉</span>
+        Support Enquiries
+
+        <span class="sidebar-count">
+          {{ supportEnquiryCount() }}
+        </span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button type="button" class="sidebar-logout" (click)="logout()">
+        <span>↪</span>
+        Logout
+      </button>
+
+      <div class="sidebar-copyright">© {{ currentYear }} Modern Minds Digital</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div>
+        <span class="header-eyebrow">ADMINISTRATION</span>
+        <h1>Dashboard Overview</h1>
+        <p>Manage your website enquiries and requests.</p>
+      </div>
+
+      <div class="header-profile">
+        <div class="header-avatar">
+          {{ admin?.full_name?.charAt(0) || 'A' }}
+        </div>
+
+        <div>
+          <strong>{{ admin?.full_name || 'Administrator' }}</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================== -->
+    <!-- OVERVIEW -->
+    <!-- ====================================== -->
+
+    <section id="overview" class="dashboard-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">OVERVIEW</span>
+          <h2>Welcome Back!</h2>
+          <p>Here is an overview of your website enquiries.</p>
+        </div>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="summary-grid">
+        <article class="summary-card">
+          <div class="summary-icon">▣</div>
+          <span>Total Connected Enquiries</span>
+
+          <strong>
+            {{ contactEnquiryCount() + consultationEnquiryCount() + supportEnquiryCount() }}
+          </strong>
+
+          <small>All three enquiry forms</small>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon">✉</div>
+          <span>Contact Enquiries</span>
+          <strong>{{ contactEnquiryCount() }}</strong>
+          <small>Contact form submissions</small>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon">▤</div>
+          <span>Consultation Enquiries</span>
+          <strong>{{ consultationEnquiryCount() }}</strong>
+          <small>Consultation form submissions</small>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon">◉</div>
+          <span>Support Enquiries</span>
+          <strong>{{ supportEnquiryCount() }}</strong>
+          <small>Support popup submissions</small>
+        </article>
+      </div>
+
+      <!-- QUICK ACCESS -->
+      <div class="dashboard-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-eyebrow">QUICK ACCESS</span>
+            <h3>Manage Enquiries</h3>
+          </div>
+        </div>
+
+        <div class="quick-access-grid">
+          <button
+            type="button"
+            class="quick-access-card"
+            (click)="selectSection('contact-enquiries')"
+          >
+            <span class="quick-icon">✉</span>
+            <strong>Contact Enquiries</strong>
+            <span>View website contact submissions</span>
+          </button>
+
+          <button
+            type="button"
+            class="quick-access-card"
+            (click)="selectSection('consultation-enquiries')"
+          >
+            <span class="quick-icon">▤</span>
+            <strong>Consultation Enquiries</strong>
+            <span>View consultation requests</span>
+          </button>
+
+          <button
+            type="button"
+            class="quick-access-card"
+            (click)="selectSection('support-enquiries')"
+          >
+            <span class="quick-icon">◉</span>
+            <strong>Support Enquiries</strong>
+            <span>View support popup submissions</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- CONTACT ENQUIRIES -->
+    <!-- ====================================== -->
+
+    <section id="contact-enquiries" class="dashboard-section enquiry-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">WEBSITE LEADS</span>
+          <h2>Contact Enquiries</h2>
+          <p>Manage enquiries submitted through the contact page.</p>
+        </div>
+      </div>
+
+      <!-- CONTACT TOOLBAR -->
+      <div class="support-toolbar">
+        <div class="support-total">
+          <strong>{{ contactEnquiryCount() }}</strong>
+          <span>Total contact enquiries</span>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-button"
+          (click)="refreshContactEnquiries()"
+          [disabled]="isContactLoading()"
+        >
+          <span>↻</span>
+          Refresh
+        </button>
+      </div>
+
+      <!-- CONTACT LOADING -->
+      @if (isContactLoading()) {
+        <div class="empty-state">
+          <div class="loading-spinner"></div>
+          <h3>Loading contact enquiries...</h3>
+          <p>Please wait while we retrieve your records.</p>
+        </div>
+      }
+
+      <!-- CONTACT ERROR -->
+      @else if (contactError()) {
+        <div class="empty-state error-state">
+          <div class="empty-icon">!</div>
+          <h3>Unable to load contact enquiries</h3>
+          <p>{{ contactError() }}</p>
+
+          <button type="button" class="refresh-button" (click)="refreshContactEnquiries()">
+            Try Again
+          </button>
+        </div>
+      }
+
+      <!-- NO CONTACT ENQUIRIES -->
+      @else if (contactEnquiries().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">✉</div>
+          <h3>No contact enquiries yet</h3>
+          <p>New contact form submissions will appear here.</p>
+        </div>
+      }
+
+      <!-- CONTACT ENQUIRY LIST -->
+      @else {
+        <div class="support-enquiry-list">
+          @for (enquiry of contactEnquiries(); track enquiry.id) {
+            <article class="support-enquiry-card">
+              <div class="support-enquiry-header">
+                <div class="support-customer">
+                  <div class="customer-avatar">
+                    {{ enquiry.name.charAt(0).toUpperCase() }}
+                  </div>
+
+                  <div class="customer-details">
+                    <h4>{{ enquiry.name }}</h4>
+
+                    <a [href]="'mailto:' + enquiry.email">
+                      {{ enquiry.email }}
+                    </a>
+                  </div>
+                </div>
+
+                <span
+                  class="enquiry-status"
+                  [class.status-new]="enquiry.status === 'new'"
+                  [class.status-progress]="enquiry.status === 'in_progress'"
+                  [class.status-resolved]="enquiry.status === 'resolved'"
+                  [class.status-closed]="enquiry.status === 'closed'"
+                >
+                  {{ enquiry.status.replace('_', ' ') }}
+                </span>
+              </div>
+
+              <div class="support-message">
+                <span>CONTACT DETAILS</span>
+
+                <p><strong>Phone:</strong> {{ enquiry.phone }}</p>
+                <p><strong>Company:</strong> {{ enquiry.company || 'Not provided' }}</p>
+                <p><strong>Service:</strong> {{ enquiry.service }}</p>
+                <p><strong>Estimated Budget:</strong> {{ enquiry.budget }}</p>
+              </div>
+
+              <div class="support-message">
+                <span>PROJECT DETAILS</span>
+                <p>{{ enquiry.message }}</p>
+              </div>
+
+              <div class="support-enquiry-footer">
+                <span>Enquiry ID: #{{ enquiry.id }}</span>
+
+                <span>
+                  Submitted:
+                  {{ enquiry.created_at | date: 'medium' }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- ====================================== -->
+    <!-- CONSULTATION ENQUIRIES -->
+    <!-- ====================================== -->
+
+    <section id="consultation-enquiries" class="dashboard-section enquiry-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">CONSULTATION REQUESTS</span>
+          <h2>Consultation Enquiries</h2>
+          <p>Manage consultation requests submitted by potential clients.</p>
+        </div>
+      </div>
+
+      <!-- CONSULTATION TOOLBAR -->
+      <div class="support-toolbar">
+        <div class="support-total">
+          <strong>{{ consultationEnquiryCount() }}</strong>
+          <span>Total consultation enquiries</span>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-button"
+          (click)="refreshConsultationEnquiries()"
+          [disabled]="isConsultationLoading()"
+        >
+          <span>↻</span>
+          Refresh
+        </button>
+      </div>
+
+      <!-- CONSULTATION LOADING -->
+      @if (isConsultationLoading()) {
+        <div class="empty-state">
+          <div class="loading-spinner"></div>
+          <h3>Loading consultation enquiries...</h3>
+          <p>Please wait while we retrieve your records.</p>
+        </div>
+      }
+
+      <!-- CONSULTATION ERROR -->
+      @else if (consultationError()) {
+        <div class="empty-state error-state">
+          <div class="empty-icon">!</div>
+          <h3>Unable to load consultation enquiries</h3>
+          <p>{{ consultationError() }}</p>
+
+          <button type="button" class="refresh-button" (click)="refreshConsultationEnquiries()">
+            Try Again
+          </button>
+        </div>
+      }
+
+      <!-- NO CONSULTATION ENQUIRIES -->
+      @else if (consultationEnquiries().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">▤</div>
+          <h3>No consultation enquiries yet</h3>
+          <p>New consultation form submissions will appear here.</p>
+        </div>
+      }
+
+      <!-- CONSULTATION ENQUIRY LIST -->
+      @else {
+        <div class="support-enquiry-list">
+          @for (enquiry of consultationEnquiries(); track enquiry.id) {
+            <article class="support-enquiry-card">
+              <div class="support-enquiry-header">
+                <div class="support-customer">
+                  <div class="customer-avatar">
+                    {{ enquiry.name.charAt(0).toUpperCase() }}
+                  </div>
+
+                  <div class="customer-details">
+                    <h4>{{ enquiry.name }}</h4>
+
+                    <a [href]="'mailto:' + enquiry.email">
+                      {{ enquiry.email }}
+                    </a>
+                  </div>
+                </div>
+
+                <span
+                  class="enquiry-status"
+                  [class.status-new]="enquiry.status === 'new'"
+                  [class.status-progress]="enquiry.status === 'in_progress'"
+                  [class.status-resolved]="enquiry.status === 'resolved'"
+                  [class.status-closed]="enquiry.status === 'closed'"
+                >
+                  {{ enquiry.status.replace('_', ' ') }}
+                </span>
+              </div>
+
+              <div class="support-message">
+                <span>CONSULTATION DETAILS</span>
+
+                <p>
+                  <strong>Company:</strong>
+                  {{ enquiry.company || 'Not provided' }}
+                </p>
+
+                <p>
+                  <strong>Interested Service:</strong>
+                  {{ enquiry.service }}
+                </p>
+              </div>
+
+              <div class="support-message">
+                <span>PROJECT GOALS</span>
+                <p>{{ enquiry.message }}</p>
+              </div>
+
+              <div class="support-enquiry-footer">
+                <span>Enquiry ID: #{{ enquiry.id }}</span>
+
+                <span>
+                  Submitted:
+                  {{ enquiry.created_at | date: 'medium' }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- ====================================== -->
+    <!-- SUPPORT ENQUIRIES -->
+    <!-- ====================================== -->
+
+    <section id="support-enquiries" class="dashboard-section enquiry-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">CUSTOMER SUPPORT</span>
+          <h2>Support Enquiries</h2>
+          <p>View and monitor requests submitted through the support popup.</p>
+        </div>
+      </div>
+
+      <!-- SUPPORT TOOLBAR -->
+      <div class="support-toolbar">
+        <div class="support-total">
+          <strong>{{ supportEnquiryCount() }}</strong>
+          <span>Total support enquiries</span>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-button"
+          (click)="refreshSupportEnquiries()"
+          [disabled]="isSupportLoading()"
+        >
+          <span>↻</span>
+          Refresh
+        </button>
+      </div>
+
+      <!-- SUPPORT LOADING -->
+      @if (isSupportLoading()) {
+        <div class="empty-state">
+          <div class="loading-spinner"></div>
+          <h3>Loading support enquiries...</h3>
+          <p>Please wait while we retrieve your records.</p>
+        </div>
+      }
+
+      <!-- SUPPORT ERROR -->
+      @else if (supportError()) {
+        <div class="empty-state error-state">
+          <div class="empty-icon">!</div>
+          <h3>Unable to load enquiries</h3>
+          <p>{{ supportError() }}</p>
+
+          <button type="button" class="refresh-button" (click)="refreshSupportEnquiries()">
+            Try Again
+          </button>
+        </div>
+      }
+
+      <!-- NO SUPPORT ENQUIRIES -->
+      @else if (supportEnquiries().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">◉</div>
+          <h3>No support enquiries yet</h3>
+          <p>New support popup submissions will appear here.</p>
+        </div>
+      }
+
+      <!-- SUPPORT ENQUIRY LIST -->
+      @else {
+        <div class="support-enquiry-list">
+          @for (enquiry of supportEnquiries(); track enquiry.id) {
+            <article class="support-enquiry-card">
+              <div class="support-enquiry-header">
+                <div class="support-customer">
+                  <div class="customer-avatar">
+                    {{ enquiry.name.charAt(0).toUpperCase() }}
+                  </div>
+
+                  <div class="customer-details">
+                    <h4>{{ enquiry.name }}</h4>
+
+                    <a [href]="'mailto:' + enquiry.email">
+                      {{ enquiry.email }}
+                    </a>
+                  </div>
+                </div>
+
+                <span
+                  class="enquiry-status"
+                  [class.status-new]="enquiry.status === 'new'"
+                  [class.status-progress]="enquiry.status === 'in_progress'"
+                  [class.status-resolved]="enquiry.status === 'resolved'"
+                  [class.status-closed]="enquiry.status === 'closed'"
+                >
+                  {{ enquiry.status.replace('_', ' ') }}
+                </span>
+              </div>
+
+              <div class="support-message">
+                <span>MESSAGE</span>
+                <p>{{ enquiry.message }}</p>
+              </div>
+
+              <div class="support-enquiry-footer">
+                <span>Enquiry ID: #{{ enquiry.id }}</span>
+
+                <span>
+                  Submitted:
+                  {{ enquiry.created_at | date: 'medium' }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      <span> © {{ currentYear }} Modern Minds Digital. All rights reserved. </span>
+
+      <span>Admin Dashboard</span>
+    </footer>
+  </main>
+</div>

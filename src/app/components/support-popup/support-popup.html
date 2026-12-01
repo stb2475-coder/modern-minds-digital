@@ -34,6 +34,7 @@
               type="text"
               formControlName="name"
               placeholder="Enter your name"
+              autocomplete="name"
             />
 
             @if (supportForm.controls.name.touched && supportForm.controls.name.invalid) {
@@ -49,6 +50,7 @@
               type="email"
               formControlName="email"
               placeholder="Enter your email"
+              autocomplete="email"
             />
 
             @if (supportForm.controls.email.touched && supportForm.controls.email.invalid) {
@@ -71,14 +73,28 @@
             }
           </div>
 
-          <button type="submit" class="submit-btn">
-            Submit Support Request
-            <span>&rarr;</span>
+          <!-- API ERROR MESSAGE -->
+          @if (submitError) {
+            <div class="submit-error" role="alert">
+              {{ submitError }}
+            </div>
+          }
+
+          <!-- SUBMIT BUTTON -->
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="loading-spinner"></span>
+              Submitting...
+            } @else {
+              Submit Support Request
+              <span>&rarr;</span>
+            }
           </button>
         </form>
 
         <p class="privacy-note">Your information will only be used to respond to your request.</p>
       } @else {
+        <!-- SUCCESS MESSAGE -->
         <div class="success-content">
           <div class="success-icon">&#10003;</div>
 
@@ -86,7 +102,9 @@
 
           <h2>Thank You!</h2>
 
-          <p>Your support request has been submitted successfully.</p>
+          <p>
+            Your support request has been submitted successfully. Our team will get back to you.
+          </p>
 
           <button type="button" class="submit-btn" (click)="closePopup()">Close</button>
         </div>

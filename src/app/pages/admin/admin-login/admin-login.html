@@ -1,0 +1,157 @@
+<div class="admin-login-page">
+  <!-- BACKGROUND DECORATION -->
+  <div class="login-background">
+    <div class="background-glow"></div>
+    <div class="background-grid"></div>
+    <div class="background-circle"></div>
+  </div>
+
+  <!-- LOGIN CONTAINER -->
+  <div class="login-container">
+    <!-- BRAND -->
+    <a routerLink="/" class="login-brand">
+      <span class="brand-symbol">M</span>
+
+      <span class="brand-name">
+        <strong>MODERN MINDS</strong>
+        <small>DIGITAL AGENCY</small>
+      </span>
+    </a>
+
+    <!-- LOGIN CARD -->
+    <section class="login-card">
+      <!-- ADMIN LABEL -->
+      <div class="admin-badge">
+        <span class="badge-dot"></span>
+        ADMINISTRATOR ACCESS
+      </div>
+
+      <!-- HEADING -->
+      <div class="login-heading">
+        <span class="login-eyebrow">SECURE ADMIN PORTAL</span>
+
+        <h1>Welcome <span>Back.</span></h1>
+
+        <p>
+          Sign in to access your administrator dashboard and manage your digital agency operations.
+        </p>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <div class="input-wrapper">
+            <span class="input-icon">✉</span>
+
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="Enter your administrator email"
+              autocomplete="username"
+              [class.input-error]="f['email'].invalid && (f['email'].touched || submitted)"
+            />
+          </div>
+
+          @if (f['email'].touched || submitted) {
+            @if (f['email'].hasError('required')) {
+              <small class="error-message"> Email address is required. </small>
+            }
+
+            @if (f['email'].hasError('email')) {
+              <small class="error-message"> Please enter a valid email address. </small>
+            }
+          }
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <div class="password-label">
+            <label for="password">Password</label>
+
+            <span class="password-hint"> ADMIN ACCOUNT </span>
+          </div>
+
+          <div class="input-wrapper">
+            <span class="input-icon">♙</span>
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.input-error]="f['password'].invalid && (f['password'].touched || submitted)"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? 'HIDE' : 'SHOW' }}
+            </button>
+          </div>
+
+          @if (f['password'].touched || submitted) {
+            @if (f['password'].hasError('required')) {
+              <small class="error-message"> Password is required. </small>
+            }
+
+            @if (f['password'].hasError('minlength')) {
+              <small class="error-message"> Password must contain at least 8 characters. </small>
+            }
+          }
+        </div>
+
+        <!-- BACKEND LOGIN ERROR -->
+        @if (loginError) {
+          <div class="login-error" role="alert">
+            <span>⚠</span>
+            {{ loginError }}
+          </div>
+        }
+
+        <!-- SIGN IN BUTTON -->
+        <button type="submit" class="login-submit" [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="loading-content">
+              <span class="loading-spinner"></span>
+              Signing In...
+            </span>
+          } @else {
+            <span>Sign In</span>
+            <span class="submit-arrow">↗</span>
+          }
+        </button>
+      </form>
+
+      <!-- SECURITY MESSAGE -->
+      <div class="security-note">
+        <span class="security-icon">♢</span>
+
+        <p>
+          This portal is restricted to authorized Modern Minds Digital administrators only. All
+          access is securely authenticated.
+        </p>
+      </div>
+    </section>
+
+    <!-- BACK TO WEBSITE -->
+    <a routerLink="/" class="back-website">
+      <span>←</span>
+      Back to Website
+    </a>
+
+    <!-- FOOTER -->
+    <div class="login-footer">
+      <p>© {{ currentYear }} Modern Minds Digital. All Rights Reserved.</p>
+
+      <span>THINK MODERN. GROW DIGITAL.</span>
+    </div>
+  </div>
+</div>

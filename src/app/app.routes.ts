@@ -1,10 +1,17 @@
 import { Routes } from '@angular/router';
 
+// Main pages
 import { Home } from './pages/home/home';
 import { About } from './pages/about/about';
 import { Services } from './pages/services/services';
 import { Contact } from './pages/contact/contact';
-import { PagePlaceholder } from './pages/page-placeholder/page-placeholder';
+
+// Admin pages
+import { AdminLogin } from './pages/admin/admin-login/admin-login';
+import { AdminDashboard } from './pages/admin/admin-dashboard/admin-dashboard';
+
+// Authentication guard
+import { authGuard } from './core/guards/auth.guard';
 
 // Service pages
 import { WebDevelopment } from './pages/services/web-development/web-development';
@@ -30,13 +37,14 @@ import { PrivacyPolicy } from './pages/legal/privacy-policy/privacy-policy';
 import { Terms } from './pages/legal/terms/terms';
 
 export const routes: Routes = [
-  // Home
+  // =====================================
+  // PUBLIC WEBSITE
+  // =====================================
+
   {
     path: '',
     component: Home,
   },
-
-  // About
   {
     path: 'about',
     component: About,
@@ -58,7 +66,10 @@ export const routes: Routes = [
     component: Industries,
   },
 
-  // Services
+  // =====================================
+  // SERVICES
+  // =====================================
+
   {
     path: 'services',
     component: Services,
@@ -88,7 +99,10 @@ export const routes: Routes = [
     component: LeadGeneration,
   },
 
-  // Contact
+  // =====================================
+  // CONTACT
+  // =====================================
+
   {
     path: 'contact',
     component: Contact,
@@ -106,7 +120,27 @@ export const routes: Routes = [
     component: Faqs,
   },
 
-  // Legal
+  // =====================================
+  // ADMIN
+  // =====================================
+
+  // Public admin login page
+  {
+    path: 'admin/login',
+    component: AdminLogin,
+  },
+
+  // Protected admin dashboard
+  {
+    path: 'admin/dashboard',
+    component: AdminDashboard,
+    canActivate: [authGuard],
+  },
+
+  // =====================================
+  // LEGAL
+  // =====================================
+
   {
     path: 'privacy-policy',
     component: PrivacyPolicy,
@@ -116,7 +150,10 @@ export const routes: Routes = [
     component: Terms,
   },
 
-  // Unknown routes
+  // =====================================
+  // INVALID ROUTES
+  // =====================================
+
   {
     path: '**',
     redirectTo: '',
