@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR-BACKEND-DOMAIN.com/api',
+  apiUrl: 'https://modern-minds-digital-production.up.railway.app/api',
 };
