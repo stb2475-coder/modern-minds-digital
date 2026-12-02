@@ -84,16 +84,33 @@ export class App {
       content: 'https://www.modernmindsdigital.com' + this.router.url,
     });
 
-    // Update Open Graph preview image.
+    // Update Open Graph preview image (JPG).
     this.meta.updateTag({
       property: 'og:image',
-      content: 'https://www.modernmindsdigital.com/og-image.webp',
+      content: 'https://www.modernmindsdigital.com/og-image.jpg',
     });
 
     // Identify website.
     this.meta.updateTag({
       property: 'og:site_name',
       content: 'Modern Minds Digital',
+    });
+
+    // Specify image type.
+    this.meta.updateTag({
+      property: 'og:image:type',
+      content: 'image/jpeg',
+    });
+
+    // Specify image dimensions.
+    this.meta.updateTag({
+      property: 'og:image:width',
+      content: '1200',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:height',
+      content: '630',
     });
   }
 }
