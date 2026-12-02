@@ -1,0 +1,72 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Home -->
+    <url>
+        <loc>https://www.modernmindsdigital.com/</loc>
+    </url>
+
+    <!-- About -->
+    <url>
+        <loc>https://www.modernmindsdigital.com/about</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/about/our-story</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/about/why-choose-us</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/about/our-process</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/about/industries</loc>
+    </url>
+
+    <!-- Services -->
+    <url>
+        <loc>https://www.modernmindsdigital.com/services</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/web-development</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/seo</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/google-ads</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/social-media</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/email-marketing</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/services/lead-generation</loc>
+    </url>
+
+    <!-- Contact -->
+    <url>
+        <loc>https://www.modernmindsdigital.com/contact</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/contact/consultation</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/contact/information</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/contact/faqs</loc>
+    </url>
+
+    <!-- Legal -->
+    <url>
+        <loc>https://www.modernmindsdigital.com/privacy-policy</loc>
+    </url>
+    <url>
+        <loc>https://www.modernmindsdigital.com/terms</loc>
+    </url>
+
+</urlset>
